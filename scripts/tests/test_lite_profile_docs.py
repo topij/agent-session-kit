@@ -706,7 +706,7 @@ def test_backlog_block_says_not_configured_without_a_path(tmp_path: Path, backlo
     ],
 )
 def test_backlog_block_reads_an_unindented_line_under_backlog_as_not_configured(tmp_path: Path, backlog: str) -> None:
-    """The gap *Backlog* names: a column-0 line ends the section. #1368's validator is to refuse these."""
+    """The gap *Backlog* names: a column-0 line ends the section. The validator of topij/agent-session-kit#1 is to refuse these."""
     repo, env = _backlog(tmp_path, BACKLOG)
     _config(repo, backlog)
     result = _run("sh", _backlog_block(), repo, env)

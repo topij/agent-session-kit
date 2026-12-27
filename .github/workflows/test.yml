@@ -1,0 +1,223 @@
+name: Test
+
+# `push:` is scoped to the protected branch on purpose (#329). Unscoped, it
+# fires alongside `pull_request:` for every push to a PR branch, so ONE push
+# started TWO identical runs of this workflow at the same sha. They competed for
+# a runner and one lost: measured on PR #328, four run-attempts were cancelled
+# at exactly 15m01s with `runner_name: ""` and zero steps executed. For one
+# commit the starved push run's `pull_request` sibling passed in 1m17s; for
+# the other BOTH runs were starved and neither resolved — the author moved on by
+# pushing a new commit. An earlier version of this comment said "their siblings
+# passed", which held for one of the two pairs.
+#
+# That is worse than wasted minutes, because a starved job is not distinguishable
+# from a real one at the surface anyone reads: `gh pr checks` renders it
+# `toolkit fail 15m1s`, and `pr_watch.py` puts it in `checks.failing[]`, so a
+# green PR reads as red and a watch loop cannot converge. Re-running it made its
+# check row vanish from the rollup instead of turning green, which wedged
+# `pr_watch`'s false-settle guard permanently (#333).
+#
+# `main` is a literal here because a workflow file cannot read
+# `config/dev-model.yaml`, where `vcs.protected_branch` lives — and GitHub
+# forbids `${{ }}` expressions in `on:` triggers, so there is no in-file way to
+# resolve it either. This file is NOT kit-owned (no `.github/` entry in
+# kit-manifest.json) and never ships to an adopter, so the literal binds only
+# this repo. `test_ci_push_trigger_matches_the_configured_protected_branch`
+# pins it against the config so the two cannot drift silently.
+#
+# KNOWN CONSEQUENCES, stated rather than discovered. There are TWO, and an
+# earlier version of this comment named only the first while calling the trade
+# bounded:
+#
+#   1. A branch with no open PR gets no CI. The repo's contract is
+#      branch-and-open-a-PR and `make test` covers the local side, so this is a
+#      deliberate trade.
+#   2. A TAG push gets no CI either. Defining `branches:` without `tags:` drops
+#      every ref that is not a branch, and the unscoped `push:` used to catch
+#      tags. Dormant rather than harmless: `git tag -l` is empty here and no
+#      workflow is tag- or release-triggered, so nothing regresses today — but a
+#      future release process built on tags would silently get no CI, and would
+#      have no reason to look here. Add `tags:` at that point rather than
+#      rediscovering this.
+#
+# `workflow_dispatch:` is the trigger for a head whose event was never delivered
+# (#345). A forge incident can drop the webhook for a push, and then the head
+# has no run at all: nothing to wait for and nothing for `gh run rerun` to
+# rerun. Pushing a commit to get one moves the head, which invalidates a review
+# receipt bound to the reviewed sha. A dispatch asks for the run at the head as
+# it stands. It takes no inputs, and unused it costs nothing. It is also the
+# one way a branch with no open PR can get a run, by asking: consequence 1
+# above still holds for what runs unasked. In the
+# `concurrency:` block below a dispatched run has no pull request number, so it
+# takes the `github.run_id` arm and is alone in its group, like a `push` run.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Supersede a PR's own older run when it is pushed again, rather than letting
+# both queue for the same scarce runner — the starvation above is what makes
+# this worth having and not merely tidy.
+#
+# THE GROUP KEY IS WHAT MAKES THIS SAFE, and `cancel-in-progress` alone is not
+# enough — that was this block's first form and a review lens disproved it by
+# live-firing the exact stanza against a throwaway repo.
+#
+# `cancel-in-progress: false` protects a run that is already EXECUTING. It does
+# not protect a run that is merely QUEUED: GitHub cancels any pending run in the
+# same concurrency group when a newer one arrives, unconditionally, whatever
+# `cancel-in-progress` says. So keying the group on the branch name put every
+# push to the protected branch in one group, and two pushes landing while the
+# first was still waiting for a runner would cancel the first — producing a
+# `CANCELLED` run on `main`, which `pr_watch.py` counts in its `bad` set and
+# renders as failing. That is precisely the cancelled-reads-as-failed confusion
+# this file exists to remove, reintroduced by the mechanism meant to remove it.
+#
+# `github.event.pull_request.number || github.run_id` closes it at the key:
+#
+#   pull_request  → the PR number. Every push to one PR shares a group and
+#                   supersedes its own older run, which is the whole point.
+#                   Keying on the PR rather than on `head_ref` also stops two
+#                   PRs that happen to share a branch name — `patch-1` from two
+#                   forks, on a public repo — from cancelling each other.
+#   push (main)   → `github.run_id`, unique per run, so a main run is ALONE in
+#                   its group and can never be cancelled by another: not while
+#                   executing, and not while queued. Every commit keeps its own
+#                   verdict, which is the property the old comment asserted and
+#                   the old key did not deliver.
+#
+# `cancel-in-progress` stays conditional anyway. It is now redundant for `push`
+# (a group of one has nothing to cancel), and belt-and-braces on the one
+# property that must not regress is worth a line.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Least privilege for GITHUB_TOKEN. Without this the job inherits the
+# repository/organisation default, which is commonly write-capable — and this
+# workflow now runs a third-party action, so the blast radius of a compromised
+# or moved action tag is whatever the token can do. Nothing here needs more
+# than read.
+permissions:
+  contents: read
+
+jobs:
+  # EVERY `uses:` IN THIS FILE NAMES A COMMIT SHA, with the tag it was resolved
+  # from as a trailing comment. A tag is mutable: whoever controls it can move it
+  # and run other code in this job. That holds for a GitHub-owned action as much
+  # as for the third-party one below, whose own comment says the rest. Bump a
+  # pin by resolving the tag again (`gh api repos/<owner>/<action>/commits/<tag>
+  # --jq .sha`) and changing sha and comment together.
+  toolkit:
+    runs-on: ubuntu-latest
+    # A DECLARED bound, not a measurement of this job: without one a hung step
+    # holds its runner for the forge's own default, which is hours. Set well
+    # above what the suite needs so that a slow runner does not read as a
+    # failure; raise it if the suite grows into it.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          # No later step pushes or fetches, so the token has no reason to stay
+          # in the checkout's git config where every later step, the test suite
+          # included, could read it. The `documentation` job sets the same.
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        # Standalone entry-point boundaries execute uv against disposable projects.
+        #
+        # All three are pinned. Unpinned, `pytest` and `pyyaml` resolved to
+        # whatever was newest when the job ran, so a release of either could
+        # turn CI red, or change what the suite checks, with no change to this
+        # repo. The versions are the ones `uv run --with pytest --with pyyaml`
+        # resolved locally on 2026-11-13. Bump them deliberately.
+        run: python -m pip install pytest==9.2.0 pyyaml==6.0.3 uv==0.12.3
+      - name: Lint Python (ruff)
+        # The kit shipped engines that nothing had ever linted (issue #58). Two
+        # of them were copied into a mature repo with repo-wide ruff and failed
+        # on contact — and this step, on its first run, found a LIVE crash the
+        # whole suite had missed: `yaml.YAMLError` in an `except` tuple with no
+        # `yaml` import (F821), which turned every config-resolution failure
+        # into a NameError inside its own error handler.
+        #
+        # Config lives in ruff.toml (NOT pyproject.toml — see the note in that
+        # file; the reason is the plain `uv run … python` form, not PEP 723).
+        # Deliberately lint-only: the kit is not ruff-format clean and does not
+        # try to be, because no single formatting satisfies every adopter's
+        # line-length. Adopters exclude the engines directory instead — see
+        # docs/agentic-dev-kit/adopting-into-a-linted-repo.md.
+        #
+        # PINNED TO A COMMIT SHA, not the `v3` tag. This is the workflow's only
+        # non-GitHub-owned action, and a tag is mutable: whoever controls it can
+        # move it and run arbitrary code with this job's GITHUB_TOKEN on every
+        # run. `permissions:` above reduces what that token can do; the SHA is
+        # what stops the swap.
+        #
+        # `version` is pinned too. Without it the action resolves to whatever
+        # ruff released most recently (there is no pyproject.toml for it to read
+        # a version from — see ruff.toml), so a new rule in the selected
+        # prefixes turns CI red with no change to this repo. Worse, this step
+        # runs BEFORE the tests, so that failure would mask all test signal.
+        # Bump both deliberately.
+        uses: astral-sh/ruff-action@4919ec5cf1f49eff0871dbcea0da843445b837e6  # v3
+        with:
+          version: "0.16.0"
+          args: check --no-fix
+      - name: Check shell syntax
+        # One `bash -n` per file: `bash -n a.sh b.sh` parses only `a.sh` and
+        # hands `b.sh` to it as a positional parameter (#561). The same loop
+        # over the same list as the Makefile's `check-syntax` target; keep the
+        # two the same.
+        run: |
+          for f in scripts/dev_session.sh scripts/reconcile_sessions.sh \
+                   scripts/lib/repo_root.sh scripts/hooks/pre-push; do
+            bash -n "$f" || exit 1
+          done
+          sh -n init.sh
+      - name: init.sh must be executable
+        # The documented first command is `./init.sh`; a non-executable mode makes
+        # it fail for every adopter at step one.
+        run: test -x init.sh
+      - name: Run state and portability tests
+        run: python -m pytest scripts/lib/state_paths/tests scripts/tests -q
+      - name: kit-manifest.json must be in sync
+        # A stale manifest silently degrades every adopter's drift report to
+        # "unknown-version", so the self-check is a gate, not a convenience.
+        # Stdlib-only by design, so no uv needed here.
+        run: python scripts/kit_doctor.py
+      - name: Engines must work without PyYAML
+        # The stdlib config reader exists so engines carry no third-party
+        # dependency. Prove it in an env where PyYAML genuinely is not installed.
+        run: |
+          python -m pip uninstall -y pyyaml
+          python -m pytest scripts/tests/test_kitconfig.py -q
+
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tooling/docs/package-lock.json
+      - name: Install documentation dependencies
+        run: npm --prefix tooling/docs ci --ignore-scripts
+      - name: Install diagram browser
+        run: npm --prefix tooling/docs exec -- playwright install --with-deps chromium
+      - name: Check links, anchors and rendered diagrams
+        run: npm --prefix tooling/docs run verify
+      - name: Retain diagram previews
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: documentation-previews
+          path: tooling/docs/previews/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,21 @@
+# The reviewer eval's case set (#1156). Read by scripts/review_eval.py and
+# described in docs/agentic-dev-kit/review-eval/reviewer-eval.md.
+#
+# A bug case is a pull request's diff (base..head, both full shas in this
+# repository's history) that a review should have flagged, with the finding
+# known from its source issue. A lens hits the case when its report cites a
+# path:line inside one of the findings' ranges. A clean case is a diff no known
+# defect came from: every finding a lens reports there is a candidate false
+# alarm, which the operator reads before counting it.
+#
+# `confirmed` names who checked the case against its source and when. A case
+# nobody has confirmed is scored and reported apart from the confirmed set.
+#
+# Both lists are empty: the kit's own cases name commits of its earlier, private
+# repository.
+
+schema: review-eval-cases-v1
+
+bug_cases: []
+
+clean_cases: []

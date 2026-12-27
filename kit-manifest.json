@@ -1,0 +1,1098 @@
+{
+  "adopter_owned": [
+    "config/dev-model.yaml",
+    "config/claude-lane-settings.json",
+    ".claude/agents/adversarial.md",
+    ".claude/agents/correctness.md",
+    "docs/handoff.md",
+    "docs/handoff-history.md",
+    "docs/friction-log.md",
+    "docs/friction-log-archive.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/kit-handoff.md",
+    "docs/kit-handoff-history.md",
+    "docs/kit-friction-log.md",
+    "docs/kit-friction-log-archive.md",
+    "README.md",
+    ".gitignore"
+  ],
+  "files": {
+    "config/kit-doc-budgets.yaml": {
+      "role": "repo-only",
+      "sha256": "2a38d6b9424f3c79c13e1427ff30b20231efd7d1727068107349a2eb42fcc7e4"
+    },
+    "docs/agentic-dev-kit/adopting-into-a-linted-repo.md": {
+      "role": "doctrine",
+      "sha256": "f965dcbf5d8da517cdbbe0457a05099a1b1771e3a7414361517f4715745a609f"
+    },
+    "docs/agentic-dev-kit/fallback-review-panel-evidence.md": {
+      "role": "doctrine",
+      "sha256": "645fcd50771351823ba1f3512bc483e404fd1a8337cc14bf9dd0333689640d3b"
+    },
+    "docs/agentic-dev-kit/fallback-review-panel.md": {
+      "role": "doctrine",
+      "sha256": "7f3e9fd7f008b0d09bc21027074821f26732267f9cb3ce9f3e4c55d17c4181b2"
+    },
+    "docs/agentic-dev-kit/lite/adapters/claude/review/SKILL.md": {
+      "role": "lite",
+      "sha256": "7c733a7010e008a65aa4abde71f0b3bc06d5058d60da1293445532dbe004f474"
+    },
+    "docs/agentic-dev-kit/lite/adapters/claude/session-start/SKILL.md": {
+      "role": "lite",
+      "sha256": "59b1e50556c253e3bf87b2bc42bbeaaa93b56c494ea83962a33d8737f656027e"
+    },
+    "docs/agentic-dev-kit/lite/adapters/claude/wrap-up/SKILL.md": {
+      "role": "lite",
+      "sha256": "eccc62e059d39179b3c4a75ef783671d1482ad19884b19ddcc1b7ec17bb8bc38"
+    },
+    "docs/agentic-dev-kit/lite/adapters/codex/review/SKILL.md": {
+      "role": "lite",
+      "sha256": "bc7e3435c925c584fcf97753cb4b6f88fcca46fc64193c6d0e667d1283c534aa"
+    },
+    "docs/agentic-dev-kit/lite/adapters/codex/session-start/SKILL.md": {
+      "role": "lite",
+      "sha256": "2f2b525f08de0de7ba331b839055d6011a787ffd9416c2301d60a39430a04b8c"
+    },
+    "docs/agentic-dev-kit/lite/adapters/codex/wrap-up/SKILL.md": {
+      "role": "lite",
+      "sha256": "16af7fb5292ffb24563e38adbb42930c4b1edaa0d549f3f65323a50a9d838f44"
+    },
+    "docs/agentic-dev-kit/lite/lite-review.md": {
+      "role": "lite",
+      "sha256": "12299dd234f28d44865e2760d02379b45794b5fdec1fa16ff0e2538d5e789a2f"
+    },
+    "docs/agentic-dev-kit/lite/lite-session-start.md": {
+      "role": "lite",
+      "sha256": "c77f57113badda02f41cf9256a97bef71bc637321f9104f3bde61fe7b8f60e1d"
+    },
+    "docs/agentic-dev-kit/lite/lite-wrap-up.md": {
+      "role": "lite",
+      "sha256": "d27e8b6dd85677c24738143c27ccb29724bcbe9c365b10efc97bc9b88fac0d53"
+    },
+    "docs/agentic-dev-kit/live-validation-evidence.md": {
+      "role": "repo-only",
+      "sha256": "c05b938911ef1f28374027a1668e63ed122a7e9d21887d14a95bb15fa044d0f6"
+    },
+    "docs/agentic-dev-kit/parallel-verification.md": {
+      "role": "doctrine",
+      "sha256": "5d2ce21be93f74cc0726bc106a2d28df0a486f0f1ba6b3011390131c0a521847"
+    },
+    "docs/agentic-dev-kit/review-eval/cases.yaml": {
+      "role": "repo-only",
+      "sha256": "9459cd0d8e03b745f132bad24dd86c40a2a4836a22a60b375fbca5dcb6eef73d"
+    },
+    "docs/agentic-dev-kit/review-eval/reviewer-eval.md": {
+      "role": "repo-only",
+      "sha256": "95fb96047ab04521d3b54eb060216c7fccb0fbced8a6b9a298348e970f49c262"
+    },
+    "docs/agentic-dev-kit/runtime-parity.md": {
+      "role": "doctrine",
+      "sha256": "9833df5feb8a651f45815452e94c5c4175df94b9be5d92ae99c0c5ca0523f7c8"
+    },
+    "docs/agentic-dev-kit/safety-critical-changes.md": {
+      "role": "doctrine",
+      "sha256": "a6072b88da4edb4133fb502e792b2cffbb7ca29b8a941b77af0bd66d0c9633be"
+    },
+    "docs/agentic-dev-kit/session-cleanup.md": {
+      "role": "doctrine",
+      "sha256": "5875ccb1d7a99eb5170cd696106992aa6465b2556a5f905029b9b5e70d95a9e1"
+    },
+    "docs/agentic-dev-kit/skill-routing/cases.json": {
+      "role": "repo-only",
+      "sha256": "a65a02cf359a12f6e4d70d2910c27fadbfb487c431b44014f645708f3650c6fe"
+    },
+    "docs/agentic-dev-kit/ticket-execution-environment.md": {
+      "role": "doctrine",
+      "sha256": "fe7f8b34ec74d5c09fe909210a534733d244c4c37dc674c2dcf0e10e58f70774"
+    },
+    "docs/agentic-dev-kit/workflows/adopt.md": {
+      "role": "workflow",
+      "sha256": "25b25c2e17fa2b79cdaa9e7468e3ccdee00f06cd4c82f961a8e0b3a3096df41a"
+    },
+    "docs/agentic-dev-kit/workflows/parallel-headless.md": {
+      "role": "workflow",
+      "sha256": "02afb199aea8c8a18d2e3a9437783491b732cfe43386882a03a354e61ae7f114"
+    },
+    "docs/agentic-dev-kit/workflows/parallel.md": {
+      "role": "workflow",
+      "sha256": "cedd94fa3f8ad5003e5020d3974c71b48af5f6371ab34596bc7a03f5be1bba8d"
+    },
+    "docs/agentic-dev-kit/workflows/post-merge-systemize.md": {
+      "role": "workflow",
+      "sha256": "7a2ca02e8f5b1f8cdae71e0f5799ea9767d516a1a24bfa1da3c69134465e8662"
+    },
+    "docs/agentic-dev-kit/workflows/pr-watch.md": {
+      "role": "workflow",
+      "sha256": "5f7a3a237b487c88394303768cc33eaee8ee11293d36a1a3d38fcc64607082d1"
+    },
+    "docs/agentic-dev-kit/workflows/pr-watch/report-fields.md": {
+      "required_by": [
+        "docs/agentic-dev-kit/workflows/pr-watch.md"
+      ],
+      "role": "workflow",
+      "sha256": "0010310180885e589f29de629786ff9e86ac10b9a4f20d01dd132b3fc45a7e35"
+    },
+    "docs/agentic-dev-kit/workflows/session-start.md": {
+      "role": "workflow",
+      "sha256": "ba9deb402a7d2a0e579c3d45b46990ee36c9a4360bfe05ec72c57f2d4eb8bd06"
+    },
+    "docs/agentic-dev-kit/workflows/triage-friction-log.md": {
+      "role": "workflow",
+      "sha256": "03fead8ebd609c8d86e917600e3b95d4220611803db9a2a602af025dff882e62"
+    },
+    "docs/agentic-dev-kit/workflows/triage-friction-log/engine-cli.md": {
+      "required_by": [
+        "docs/agentic-dev-kit/workflows/triage-friction-log.md"
+      ],
+      "role": "workflow",
+      "sha256": "c60e1afabbb3a5dbe8c376cc51bf2772d5f00844026417e142939e8735f83366"
+    },
+    "docs/agentic-dev-kit/workflows/triage-friction-log/finalize.md": {
+      "required_by": [
+        "docs/agentic-dev-kit/workflows/triage-friction-log.md"
+      ],
+      "role": "workflow",
+      "sha256": "99a7aeb82e7d3130f5465c9a713235de80e725d767bfd62b69fd1e853f0a690f"
+    },
+    "docs/agentic-dev-kit/workflows/triage-friction-log/recovery.md": {
+      "required_by": [
+        "docs/agentic-dev-kit/workflows/triage-friction-log.md"
+      ],
+      "role": "workflow",
+      "sha256": "c5ba78e82632ab18fa2279e280e057008edbd9abd7bb93f0f8ffbb88860b492c"
+    },
+    "docs/agentic-dev-kit/workflows/triage-friction-log/state-schema.md": {
+      "required_by": [
+        "docs/agentic-dev-kit/workflows/triage-friction-log.md"
+      ],
+      "role": "workflow",
+      "sha256": "be0d25efdff9f92ac4d578a8c2d4a8bc12230333b41e9bff1f2ce08747c82da9"
+    },
+    "docs/agentic-dev-kit/workflows/upgrade.md": {
+      "role": "workflow",
+      "sha256": "7763b3fe96ad0d0c6b213edb87d4438b58abcaebdf4803fb0c871c16c42170c3"
+    },
+    "docs/agentic-dev-kit/workflows/wrap-up.md": {
+      "role": "workflow",
+      "sha256": "0c5e48dc4aecb3c3aad066ab3ad76dd8ca7cf1879e8292a2643b086d616bf4cd"
+    },
+    "docs/agentic-dev-kit/writing-for-agents.md": {
+      "role": "doctrine",
+      "sha256": "b180bb32d3d7e50a74a2fd7ad62ae9a1b7f423c7efc814c000086265b92b54ae"
+    },
+    "docs/templates/AGENTS.md.tmpl": {
+      "role": "template",
+      "sha256": "6e8e59f612ed854e98cc840641eb4fc35577c0ee784deffe75fa3c70147411e0"
+    },
+    "docs/templates/CLAUDE.md.tmpl": {
+      "role": "template",
+      "sha256": "1f2f85a7383243b7f518501b19150941027e461afcee3102e1aa1b5fbf72d39b"
+    },
+    "docs/templates/friction-log-archive.md.tmpl": {
+      "role": "template",
+      "sha256": "af4a138e4a5ebe5634c55e7e417cd6b9f362bf3a35182b033f72876cd88180cf"
+    },
+    "docs/templates/friction-log.md.tmpl": {
+      "role": "template",
+      "sha256": "75ce6d3b4523de03462d3e24ead52c33837f7c293ffbfba608890a58f5884820"
+    },
+    "docs/templates/handoff-history.md.tmpl": {
+      "role": "template",
+      "sha256": "111cf71a4c9b2a296f4fcf5ea02c6516907710e5b4fe0a7b3074f444f862ae69"
+    },
+    "docs/templates/handoff.md.tmpl": {
+      "role": "template",
+      "sha256": "4809ea7b9a9978059d09ae1cf5ce394eb90f30dc67ae7ce7ed6a32ab1be5cae2"
+    },
+    "init.sh": {
+      "role": "installer",
+      "sha256": "4f399e61860f35b5f73240421a3c92872c8089e4764fab85e1c8253ef326e222"
+    },
+    "scripts/archive_plan_sessions.py": {
+      "role": "engine",
+      "sha256": "d4b1766378c4fc9aac45de32649fa0f1593e623351f06124cc5bb6dab31ef1c1"
+    },
+    "scripts/check_doc_budget.py": {
+      "role": "engine",
+      "sha256": "62abed189c463de71cb09aa8c395241d33f97ce88cf39e5c267d36734e71565e"
+    },
+    "scripts/check_memory_budget.py": {
+      "role": "engine",
+      "sha256": "307ee622b68d264474d774ba94d24d821a6e02ae28da97a975c63d5849319dc2"
+    },
+    "scripts/check_record_prose.py": {
+      "role": "engine",
+      "sha256": "b8d940cd58cdb4e83277529f4b92c48a410d575368bbf2102bfb2254150ea128"
+    },
+    "scripts/conftest.py": {
+      "role": "engine",
+      "sha256": "347c99c56b5ae709e63ec37f7c58b749bd0ae416b757800908fe21d8f4c9a3b2"
+    },
+    "scripts/dev_session.sh": {
+      "role": "engine",
+      "sha256": "6e81f1c4a0422cbca4facf05f30e7caa28b4d4fc8165bacb9b3dd1eb60c02345"
+    },
+    "scripts/digest_merged_prs.py": {
+      "role": "engine",
+      "sha256": "e4aebbf7ee588198d71b7f105735c1a3c6fb0d7f101e258f1133962434f64b45"
+    },
+    "scripts/fetch_merged_prs.py": {
+      "role": "engine",
+      "sha256": "222957b6c87424034d7b7205f3fc44a3ea4224f1833d1d0f3982f5c3eefa2c2e"
+    },
+    "scripts/finalize_triage.py": {
+      "role": "engine",
+      "sha256": "bdcb915bc76845e42cb25fe78cf4f518dae366e4412cd7c5c903f560ce05b2c3"
+    },
+    "scripts/heartbeat_cli.py": {
+      "role": "engine",
+      "sha256": "1b46432b63f4a50a19651fc2a8015c7ee17d9583c86b9c2acdc2d9462c8bdac2"
+    },
+    "scripts/hooks/lane_pr.py": {
+      "role": "hook",
+      "sha256": "fdba78badaef0909c726b5f1d8086fc883fae6e4f39fa186a2d32db55edfd366"
+    },
+    "scripts/hooks/lane_push.py": {
+      "role": "hook",
+      "sha256": "0e0392d2e3a7cb77b8a4484788c19d998c057c7f8ecde84f1b79d4e4c012d399"
+    },
+    "scripts/hooks/pr_followup_hook.py": {
+      "role": "hook",
+      "sha256": "c82c916e05a1d697445c2c75adb83fc73abfb71b91e6fb7de1c8e6b25f216982"
+    },
+    "scripts/hooks/pre-push": {
+      "role": "hook",
+      "sha256": "6c9c98903149a2e1898a821a94a39d43e0ffa3567d326889f50c7031c7a0acb2"
+    },
+    "scripts/isolated_lane.py": {
+      "role": "engine",
+      "sha256": "0bef92719a22aca9fe1591cb7465153128c8fa3b20ad331b54de5db49421c995"
+    },
+    "scripts/kit_doctor.py": {
+      "required_by": [
+        "scripts/panel_prompt.py"
+      ],
+      "role": "engine",
+      "sha256": "25109f17060ed249bdafb930aa8b98596a88fba868ddf83378d02972b18f1275"
+    },
+    "scripts/lane_usage.py": {
+      "role": "engine",
+      "sha256": "98579bfe6bc4924d5040c33288ef16bb3b626235b7d57956de2f516757213ae6"
+    },
+    "scripts/launch_lane.py": {
+      "role": "engine",
+      "sha256": "fad9b25fdfb4a88e315022dc054289851029a2b33c2aa286530b4b65930d8d34"
+    },
+    "scripts/lib/adapter_templates/claude/adopt.md": {
+      "role": "template",
+      "sha256": "b85af06544a5301baf9291c311c20ee7cf8d373aa8f497e12946db66894c2be0"
+    },
+    "scripts/lib/adapter_templates/claude/lite-review.md": {
+      "role": "template",
+      "sha256": "464efc2aa56ed375f6db8b0e4e5b52c1e6d24e45a26d98d2acb2745078f69c46"
+    },
+    "scripts/lib/adapter_templates/claude/lite-session-start.md": {
+      "role": "template",
+      "sha256": "8529ccae79a3a1d2a3a16d537c9eec312f4d7be07df74ee67cc2a81c0ae6b11c"
+    },
+    "scripts/lib/adapter_templates/claude/lite-wrap-up.md": {
+      "role": "template",
+      "sha256": "8529ccae79a3a1d2a3a16d537c9eec312f4d7be07df74ee67cc2a81c0ae6b11c"
+    },
+    "scripts/lib/adapter_templates/claude/parallel.md": {
+      "role": "template",
+      "sha256": "a71648bd82c24a1d7cf751a698c1bde899949c8f957e20bb35f05d49ed6a1b32"
+    },
+    "scripts/lib/adapter_templates/claude/post-merge-systemize.md": {
+      "role": "template",
+      "sha256": "e9936f5990d7dd8f0da1e5060f15d2042009c993ef6adb927bd124102bd9230b"
+    },
+    "scripts/lib/adapter_templates/claude/pr-watch.md": {
+      "role": "template",
+      "sha256": "f1a47ff0c7daf3b782795a640900cee5502e74b83d3394363fe2c3bcc02bea5f"
+    },
+    "scripts/lib/adapter_templates/claude/session-start.md": {
+      "role": "template",
+      "sha256": "438fb879792ed8990ca9c24da8426ad70fb59f08320081d80a7d7dd6ca1287e2"
+    },
+    "scripts/lib/adapter_templates/claude/triage-friction-log.md": {
+      "role": "template",
+      "sha256": "f2e3b9dae64786dfaf62bd2270627f95d965d4e11239350b433bf943d5ae7a6b"
+    },
+    "scripts/lib/adapter_templates/claude/upgrade.md": {
+      "role": "template",
+      "sha256": "1378d595dd41d0b7cf727eff4210402fe21853d4d11b35b1d1f48880e2ced4ef"
+    },
+    "scripts/lib/adapter_templates/claude/wrap-up.md": {
+      "role": "template",
+      "sha256": "b618cd759779c3f39b36b29945b2278f502759cbfcf87007576cd8ddf84c477b"
+    },
+    "scripts/lib/adapter_templates/codex/adopt.md": {
+      "role": "template",
+      "sha256": "076d39558af549b73648189bda3266202dda9f18a24e58b52bd36b91da7079e9"
+    },
+    "scripts/lib/adapter_templates/codex/lite-review.md": {
+      "role": "template",
+      "sha256": "fa1e8964bc811ab1a5bfda13ab661451224d8fdbe4591abd7c3535bf6b76096c"
+    },
+    "scripts/lib/adapter_templates/codex/lite-session-start.md": {
+      "role": "template",
+      "sha256": "fe99f9af64db58e88639164f46b974079c8ea7fab0fa0a28e5db4e615fe9c8fa"
+    },
+    "scripts/lib/adapter_templates/codex/lite-wrap-up.md": {
+      "role": "template",
+      "sha256": "fe99f9af64db58e88639164f46b974079c8ea7fab0fa0a28e5db4e615fe9c8fa"
+    },
+    "scripts/lib/adapter_templates/codex/parallel.md": {
+      "role": "template",
+      "sha256": "5efa5942385799382aec19dbf48881b4d20081691ca67233e812bf4315db3fba"
+    },
+    "scripts/lib/adapter_templates/codex/post-merge-systemize.md": {
+      "role": "template",
+      "sha256": "a3339a75ccf78dbc80be41fba082d9f7e27eba37c2ff44088963590dd9a419ae"
+    },
+    "scripts/lib/adapter_templates/codex/pr-watch.md": {
+      "role": "template",
+      "sha256": "d52cb1070ed7a0b2cef9bdf2b942b675ca8a0265b3f0597b3a7a8dbd2d639124"
+    },
+    "scripts/lib/adapter_templates/codex/session-start.md": {
+      "role": "template",
+      "sha256": "4597481b9f3118a0ddf8546ea0a30215acddeaeab26b60fb48706a9106ed7a87"
+    },
+    "scripts/lib/adapter_templates/codex/triage-friction-log.md": {
+      "role": "template",
+      "sha256": "000fa499b14130b1df62f80f32f861b669d09a43214bd38424d3f9adb7c5df99"
+    },
+    "scripts/lib/adapter_templates/codex/upgrade.md": {
+      "role": "template",
+      "sha256": "ffaf0b1b0fbe883c31904985c0e1ea602b434fb4f43d057a5da11c97699d556a"
+    },
+    "scripts/lib/adapter_templates/codex/wrap-up.md": {
+      "role": "template",
+      "sha256": "b7083649022f52feef2ac1798ae366b811006efe1817302ed79bf739ba4e90b2"
+    },
+    "scripts/lib/atomic_write.py": {
+      "required_by": [
+        "scripts/archive_plan_sessions.py",
+        "scripts/kit_doctor.py"
+      ],
+      "role": "engine",
+      "sha256": "566912f243416f64a39251f582c0c53ce2fcb090f8b9b133cc8beb2cb7289aa1"
+    },
+    "scripts/lib/devmodel_config.py": {
+      "role": "engine",
+      "sha256": "a4c29fb1808e0b3ec0a2ba80ffa97ba6c894f1a784463a5d126169542c300ef2"
+    },
+    "scripts/lib/disposition_lines.py": {
+      "required_by": [
+        "scripts/lib/systemize/normalize.py",
+        "scripts/pr_watch.py"
+      ],
+      "role": "engine",
+      "sha256": "83fc419ab5271b2d0e64a50eb5eb3128796ad61627ada19b32a3a19f7f57a9ce"
+    },
+    "scripts/lib/isolated_guest.py": {
+      "role": "engine",
+      "sha256": "c40f6597d07b7eb60ebfe44d6a7e4af84e4642e17d49cc1fd0ab1227dcf442ef"
+    },
+    "scripts/lib/kitconfig.py": {
+      "required_by": [
+        "scripts/archive_plan_sessions.py",
+        "scripts/check_doc_budget.py",
+        "scripts/check_memory_budget.py",
+        "scripts/check_record_prose.py",
+        "scripts/hooks/pr_followup_hook.py",
+        "scripts/hooks/pre-push",
+        "scripts/isolated_lane.py",
+        "scripts/kit_doctor.py",
+        "scripts/launch_lane.py",
+        "scripts/lib/systemize/config.py",
+        "scripts/lib/triage/engine.py",
+        "scripts/lib/triage/model.py",
+        "scripts/panel_prompt.py",
+        "scripts/pr_watch.py",
+        "scripts/session_cleanup.py",
+        "scripts/sweep_scratch.py"
+      ],
+      "role": "engine",
+      "sha256": "c8e34bb02d38ac8ab36c925a9ad02bc123092fd8068449d80322fcc0da06bf08"
+    },
+    "scripts/lib/markdown_fences.py": {
+      "required_by": [
+        "scripts/archive_plan_sessions.py",
+        "scripts/lib/systemize/normalize.py",
+        "scripts/lib/triage/inbox.py",
+        "scripts/lib/triage/model.py"
+      ],
+      "role": "engine",
+      "sha256": "e2113e232de6da66af75df551c7c132ef2f071a07f2fe0e310f54ec2c78b93ff"
+    },
+    "scripts/lib/merge_predicate.py": {
+      "required_by": [
+        "scripts/lib/triage/model.py"
+      ],
+      "role": "engine",
+      "sha256": "f43f9a5a602597fd04c340e8b23613fdaf148421567edb86d31b716b73e0b14f"
+    },
+    "scripts/lib/repo_root.sh": {
+      "role": "engine",
+      "sha256": "bc4f38fec8fd93769ca5927f3c8501b3dd58c6fbff6cb423480194824c2b40e5"
+    },
+    "scripts/lib/runtime_adapters.py": {
+      "required_by": [
+        "scripts/kit_doctor.py"
+      ],
+      "role": "engine",
+      "sha256": "7cfbf5f18273eb63d256b3cc0b46ce3115326e3998d3faa7073611f612aef085"
+    },
+    "scripts/lib/state_paths/__init__.py": {
+      "required_by": [
+        "scripts/lib/systemize/artifacts.py",
+        "scripts/lib/triage/model.py",
+        "scripts/lib/triage/storage.py"
+      ],
+      "role": "engine",
+      "sha256": "691a7df06a3bf9019b5faca8b8ebdb9d54463d231d492a632fd54c16cd51a2c6"
+    },
+    "scripts/lib/state_paths/paths.py": {
+      "required_by": [
+        "scripts/lib/state_paths/resolver.py",
+        "scripts/lib/systemize/artifacts.py"
+      ],
+      "role": "engine",
+      "sha256": "f54fd7d970402f8581f6c5080aa9614ce41cb2dafa2010c08406129731799397"
+    },
+    "scripts/lib/state_paths/repo_root.py": {
+      "required_by": [
+        "scripts/lane_usage.py",
+        "scripts/lib/state_paths/resolver.py",
+        "scripts/pr_watch.py"
+      ],
+      "role": "engine",
+      "sha256": "9cce5f8742ed0a763b1c7323a71b5df6f7e27472bdf00f2965a4cd0a74bb2f76"
+    },
+    "scripts/lib/state_paths/resolver.py": {
+      "required_by": [
+        "scripts/lib/state_paths/__init__.py",
+        "scripts/lib/systemize/artifacts.py",
+        "scripts/lib/systemize/config.py",
+        "scripts/lib/triage/storage.py",
+        "scripts/pr_watch.py"
+      ],
+      "role": "engine",
+      "sha256": "96a1a1e03b95b8d09c168b9b60f8d67ab5eb975873fdf992764a2de1badb61e5"
+    },
+    "scripts/lib/state_paths/tests/__init__.py": {
+      "role": "test",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scripts/lib/state_paths/tests/test_state_paths.py": {
+      "role": "test",
+      "sha256": "b474703decdd2304d7460762fe5b5aa7fed9a81a9a422df61be0825b0c2ed88d"
+    },
+    "scripts/lib/subprocess_runner.py": {
+      "required_by": [
+        "scripts/archive_plan_sessions.py",
+        "scripts/kit_doctor.py",
+        "scripts/launch_lane.py",
+        "scripts/lib/triage/gate.py",
+        "scripts/lib/triage/model.py",
+        "scripts/lib/triage/recovery.py",
+        "scripts/lib/triage/storage.py",
+        "scripts/panel_prompt.py",
+        "scripts/pr_watch.py",
+        "scripts/reconcile_sessions.sh",
+        "scripts/session_cleanup.py",
+        "scripts/sweep_scratch.py"
+      ],
+      "role": "engine",
+      "sha256": "c8066846f67d6f9abc17c4654146b0d8949692649386d9833e7df763ae593823"
+    },
+    "scripts/lib/systemize/__init__.py": {
+      "role": "engine",
+      "sha256": "47324c97056a45e8ae16bb2470dde494441f20bf58df826dcf18ede7d42709e9"
+    },
+    "scripts/lib/systemize/artifacts.py": {
+      "required_by": [
+        "scripts/lib/systemize/digest.py",
+        "scripts/lib/systemize/fetch.py",
+        "scripts/lib/systemize/heartbeat.py"
+      ],
+      "role": "engine",
+      "sha256": "d88bc0ea98750f3377d4f319b8b347804d4e006a33e326722e473e47602110ce"
+    },
+    "scripts/lib/systemize/cli.py": {
+      "required_by": [
+        "scripts/digest_merged_prs.py",
+        "scripts/fetch_merged_prs.py",
+        "scripts/heartbeat_cli.py"
+      ],
+      "role": "engine",
+      "sha256": "47ead8cd17a3af4e5ff74219c94cfd8ad7bac2e83c3b140c62129e73800a6054"
+    },
+    "scripts/lib/systemize/config.py": {
+      "required_by": [
+        "scripts/lib/systemize/artifacts.py",
+        "scripts/lib/systemize/cli.py",
+        "scripts/lib/systemize/digest.py",
+        "scripts/lib/systemize/fetch.py",
+        "scripts/lib/systemize/heartbeat.py",
+        "scripts/lib/systemize/normalize.py"
+      ],
+      "role": "engine",
+      "sha256": "f26de0771f2a1b8b2244c0431a99428d32182c2335bd67e32466351ce37c4793"
+    },
+    "scripts/lib/systemize/digest.py": {
+      "required_by": [
+        "scripts/digest_merged_prs.py"
+      ],
+      "role": "engine",
+      "sha256": "bdbfd50616f587dbae64759b1a607ca920af3268ae4c314b07abfb9121c19653"
+    },
+    "scripts/lib/systemize/errors.py": {
+      "required_by": [
+        "scripts/lib/systemize/artifacts.py",
+        "scripts/lib/systemize/cli.py",
+        "scripts/lib/systemize/config.py",
+        "scripts/lib/systemize/digest.py",
+        "scripts/lib/systemize/fetch.py",
+        "scripts/lib/systemize/forge.py",
+        "scripts/lib/systemize/heartbeat.py",
+        "scripts/lib/systemize/identity.py",
+        "scripts/lib/systemize/normalize.py"
+      ],
+      "role": "engine",
+      "sha256": "6de23644343401dff1835592b386bbb0126b1e2399c105a91cf995a248db934b"
+    },
+    "scripts/lib/systemize/fetch.py": {
+      "required_by": [
+        "scripts/fetch_merged_prs.py",
+        "scripts/lib/systemize/digest.py",
+        "scripts/lib/systemize/heartbeat.py"
+      ],
+      "role": "engine",
+      "sha256": "988dfd2ff3c393404c52c0579c1f64e4cd64d345a9eadf9d2530dda4868d2826"
+    },
+    "scripts/lib/systemize/forge.py": {
+      "required_by": [
+        "scripts/fetch_merged_prs.py",
+        "scripts/lib/systemize/fetch.py"
+      ],
+      "role": "engine",
+      "sha256": "080dd87fc211b8955b770d9b2990ac9298e35bde72ff3bbf8e57f35c510551ce"
+    },
+    "scripts/lib/systemize/heartbeat.py": {
+      "required_by": [
+        "scripts/heartbeat_cli.py"
+      ],
+      "role": "engine",
+      "sha256": "8f95356921d1ffa1376a4ce4458c6b79613765ca74b88605d5d2a871f4898ad7"
+    },
+    "scripts/lib/systemize/identity.py": {
+      "required_by": [
+        "scripts/lib/systemize/artifacts.py",
+        "scripts/lib/systemize/digest.py",
+        "scripts/lib/systemize/fetch.py",
+        "scripts/lib/systemize/heartbeat.py",
+        "scripts/lib/systemize/normalize.py"
+      ],
+      "role": "engine",
+      "sha256": "0bb97cfc784ccd3389ce635f71190a1d97f2ff5d1563268afccc890f2d4c34a7"
+    },
+    "scripts/lib/systemize/normalize.py": {
+      "required_by": [
+        "scripts/lib/systemize/digest.py"
+      ],
+      "role": "engine",
+      "sha256": "9d773e206b0d404b1a3d4ebe0da61576b98f2f4d4c60f9dbffb02f1a74a1f874"
+    },
+    "scripts/lib/triage/__init__.py": {
+      "role": "engine",
+      "sha256": "c75ae8b12362215c89de425f5f51aa8370e42ba251616c99711769ee5179731b"
+    },
+    "scripts/lib/triage/approval.py": {
+      "required_by": [
+        "scripts/lib/triage/engine.py",
+        "scripts/lib/triage/finalize.py",
+        "scripts/triage_friction_log.py"
+      ],
+      "role": "engine",
+      "sha256": "6ee16cd5173d2b2a6759302cf49e374c6355fb057d5bf92693d5b0b95f1ca2d2"
+    },
+    "scripts/lib/triage/caller.py": {
+      "required_by": [
+        "scripts/triage_friction_log.py"
+      ],
+      "role": "engine",
+      "sha256": "19bebf85c350c6721c1f4d32e5409b79c64ccd95e412519f17bc83843727fa3d"
+    },
+    "scripts/lib/triage/canonical.py": {
+      "required_by": [
+        "scripts/lib/systemize/config.py",
+        "scripts/lib/systemize/digest.py",
+        "scripts/lib/systemize/fetch.py",
+        "scripts/lib/systemize/heartbeat.py",
+        "scripts/lib/systemize/identity.py",
+        "scripts/lib/triage/caller.py",
+        "scripts/lib/triage/engine.py",
+        "scripts/lib/triage/finalize.py",
+        "scripts/lib/triage/gate.py",
+        "scripts/lib/triage/inbox.py",
+        "scripts/lib/triage/model.py",
+        "scripts/lib/triage/outcome.py",
+        "scripts/lib/triage/providers.py",
+        "scripts/lib/triage/recovery.py",
+        "scripts/lib/triage/storage.py",
+        "scripts/triage_friction_log.py"
+      ],
+      "role": "engine",
+      "sha256": "78729c975b96491a24b78381841ad51be39df57875b81a8368b6c27093fd6f49"
+    },
+    "scripts/lib/triage/engine.py": {
+      "required_by": [
+        "scripts/lib/triage/recovery.py",
+        "scripts/triage_friction_log.py"
+      ],
+      "role": "engine",
+      "sha256": "37f7261f809aaf70221dc4a1039e069db18832fd52766de0ba54bb8160efba0d"
+    },
+    "scripts/lib/triage/finalize.py": {
+      "required_by": [
+        "scripts/lib/triage/engine.py"
+      ],
+      "role": "engine",
+      "sha256": "c273559e067ab045f081f6a867cd864c160bf5d869191cb0d8173aa297189109"
+    },
+    "scripts/lib/triage/gate.py": {
+      "required_by": [
+        "scripts/lib/triage/engine.py",
+        "scripts/lib/triage/recovery.py"
+      ],
+      "role": "engine",
+      "sha256": "70564fbce7d2dc6aad5dc10a0348e1f4dbcacb7c28ea6dabf1c718c3b856d57e"
+    },
+    "scripts/lib/triage/inbox.py": {
+      "required_by": [
+        "scripts/lib/triage/engine.py",
+        "scripts/lib/triage/finalize.py",
+        "scripts/lib/triage/model.py"
+      ],
+      "role": "engine",
+      "sha256": "ad1236f6110bdab84d5c8db25ef2074020f91d3a47462e4f3b0e18a9dead9688"
+    },
+    "scripts/lib/triage/model.py": {
+      "required_by": [
+        "scripts/lib/triage/approval.py",
+        "scripts/lib/triage/caller.py",
+        "scripts/lib/triage/engine.py",
+        "scripts/lib/triage/finalize.py",
+        "scripts/lib/triage/gate.py",
+        "scripts/lib/triage/inbox.py",
+        "scripts/lib/triage/outcome.py",
+        "scripts/lib/triage/providers.py",
+        "scripts/lib/triage/recovery.py",
+        "scripts/lib/triage/storage.py",
+        "scripts/triage_friction_log.py"
+      ],
+      "role": "engine",
+      "sha256": "fb4e3244b850ddf3af8b379f273aedbb357e0a3716e85ce0e8f1e09d9eefdbfe"
+    },
+    "scripts/lib/triage/outcome.py": {
+      "required_by": [
+        "scripts/lib/triage/caller.py",
+        "scripts/lib/triage/engine.py",
+        "scripts/triage_friction_log.py"
+      ],
+      "role": "engine",
+      "sha256": "d0e3795ecbd35af7165cf4e958d79ad623e2e66d161686b5bcb971feebc3aa4e"
+    },
+    "scripts/lib/triage/providers.py": {
+      "required_by": [
+        "scripts/lib/triage/engine.py",
+        "scripts/triage_friction_log.py"
+      ],
+      "role": "engine",
+      "sha256": "d6cd8e3cc5802e30cb822eeeb39cfa101e818ff10cdfe84e77b70a7274debf18"
+    },
+    "scripts/lib/triage/recovery.py": {
+      "required_by": [
+        "scripts/lib/triage/engine.py"
+      ],
+      "role": "engine",
+      "sha256": "8d9951865970e7952bbca2da4c46e26267cac93afc3b6d281428af668858ddec"
+    },
+    "scripts/lib/triage/storage.py": {
+      "required_by": [
+        "scripts/lib/triage/caller.py",
+        "scripts/lib/triage/engine.py",
+        "scripts/lib/triage/gate.py",
+        "scripts/lib/triage/outcome.py",
+        "scripts/lib/triage/recovery.py",
+        "scripts/triage_friction_log.py"
+      ],
+      "role": "engine",
+      "sha256": "d303c4af539242dc40567b04c618d68ce379125a57ce04c9a66cb50a227b6818"
+    },
+    "scripts/panel_prompt.py": {
+      "role": "engine",
+      "sha256": "9df30885569aff1964617c81e6b7758add1614ff3c3c4b9cc7a0e3d0d5a291b4"
+    },
+    "scripts/pr_watch.py": {
+      "required_by": [
+        "scripts/panel_prompt.py"
+      ],
+      "role": "engine",
+      "sha256": "5af4cab6f658897e8543a8e3e734e3fb899dec3164e9c349531c26d273d61b5c"
+    },
+    "scripts/reconcile_sessions.sh": {
+      "role": "engine",
+      "sha256": "49d6484e70adb96d0c10a0cff5e08f437ef98ee6bd2d51140f47f171df9f2f8c"
+    },
+    "scripts/review_eval.py": {
+      "role": "repo-only",
+      "sha256": "f674049388f89c770cea26f8ba4dbe224a83f14867acda4f2eb7005b87c8e21e"
+    },
+    "scripts/run_installed_tests.py": {
+      "role": "engine",
+      "sha256": "4385056907334efbd44d7f67db3e10a302cf68433a18c666166b6b4d60c05235"
+    },
+    "scripts/runtime_smoke.py": {
+      "role": "repo-only",
+      "sha256": "6dee0fb7d6852555c8c94154f4d94d86a17114bbc3d8887141b727ca134e512b"
+    },
+    "scripts/session_cleanup.py": {
+      "role": "engine",
+      "sha256": "8cfdd9e295e7540c7cef8c024693fb03c78e950ed289444486d3f248f9dc8a10"
+    },
+    "scripts/skill_routing_eval.py": {
+      "role": "repo-only",
+      "sha256": "3eef4a95cbaf8bd1ed8b28eb279882a2bb327c331c248f1b80901116603c5691"
+    },
+    "scripts/sweep_scratch.py": {
+      "required_by": [
+        "scripts/panel_prompt.py",
+        "scripts/session_cleanup.py"
+      ],
+      "role": "engine",
+      "sha256": "cbe1d880ac7308ff3f1e97def87b00d56c52ee922bb2f77ab775c4025f01ff9a"
+    },
+    "scripts/tests/_repo_layout.py": {
+      "role": "test",
+      "sha256": "57b4c0d1657885bb39d741afadd2d8699fa8693dd14ac07c81c89ea6f2106430"
+    },
+    "scripts/tests/conftest.py": {
+      "role": "test",
+      "sha256": "9f9f5d4f3c0856adb2b209349e178268ac0a8c4a0bdda87d302dbcd178ec4c6d"
+    },
+    "scripts/tests/fixtures/entry-point-markers.json": {
+      "role": "test",
+      "sha256": "13573d15825139f78e3a878fbe916f8096e924cec39be399f25688173fc3b079"
+    },
+    "scripts/tests/fixtures/init-config.json": {
+      "role": "test",
+      "sha256": "f04ac210dbb7f848049994d6b3e9f53e19f5553b08e1fcc9373ee4f7e22ffd12"
+    },
+    "scripts/tests/fixtures/shipped-registrations/claude-settings.json": {
+      "role": "test",
+      "sha256": "6f3c800ff719ac45f7dffb334fcf36b342c557659cf8616904f64acf26cccce6"
+    },
+    "scripts/tests/fixtures/shipped-registrations/codex-hooks.json": {
+      "role": "test",
+      "sha256": "66979af482546118a359db5ec3ecd5559a4dfc757ad431c198a23c26e5a9b872"
+    },
+    "scripts/tests/fixtures/ticket-creation-regions/post-merge-systemize.md": {
+      "role": "test",
+      "sha256": "d40ffcdcce6678fca9621f1f7fa055f0c3b91da01ae4d503e9f3e7bdc5111a29"
+    },
+    "scripts/tests/fixtures/ticket-creation-regions/triage-friction-log.md": {
+      "role": "test",
+      "sha256": "874ee483a745946f4284eabde581577422770ce72364063053b39abe183f6e65"
+    },
+    "scripts/tests/fixtures/ticket-creation-regions/wrap-up.md": {
+      "role": "test",
+      "sha256": "bffd13f67ba2538d7f5fbb8e96cc79a8914c2b1ec15abaa2c87432ca8b385f85"
+    },
+    "scripts/tests/fixtures/ticket-execution-environment-contract.md": {
+      "role": "test",
+      "sha256": "fe7f8b34ec74d5c09fe909210a534733d244c4c37dc674c2dcf0e10e58f70774"
+    },
+    "scripts/tests/test_adoption_fixtures.py": {
+      "role": "repo-only",
+      "sha256": "efe7c09b8eaa7785ea7b767154d878445492469d5195d593a593e19a7668df86"
+    },
+    "scripts/tests/test_archive_plan_sessions.py": {
+      "role": "test",
+      "sha256": "76b9fff07d8162839e3de2bd7faf2ac879b8bd6769562cccbe571b34ef4e86d2"
+    },
+    "scripts/tests/test_check_doc_budget.py": {
+      "role": "test",
+      "sha256": "543a69e45f849fe7ce12660fc7dcda117ea359ac4a8f3ea69dedb646f34dcbf8"
+    },
+    "scripts/tests/test_check_memory_budget.py": {
+      "role": "test",
+      "sha256": "10508e167776cefdd7e602f6165c87cdd18731555aa41459f74c03c571f342bc"
+    },
+    "scripts/tests/test_ci_workflow.py": {
+      "role": "test",
+      "sha256": "c9068237fde493ca741b4cd6c0ea9052c2bc3db8b9f59115b5dc8bf910c28ee6"
+    },
+    "scripts/tests/test_dev_session_board.py": {
+      "role": "test",
+      "sha256": "1681d89d50f21d08c1fe89ad58b9a89327a7204333021e93e929e8cb0b91007f"
+    },
+    "scripts/tests/test_disposition_lines.py": {
+      "role": "test",
+      "sha256": "2b9c89d36f7618aebe31226031492a12a16a422a8995727b6f53349b625c716f"
+    },
+    "scripts/tests/test_finalize_triage.py": {
+      "role": "test",
+      "sha256": "ea33101a6d6443da5dfc608f5a0e70908cdf369cc700171f01297c7522d52af9"
+    },
+    "scripts/tests/test_init_sh.py": {
+      "role": "test",
+      "sha256": "9697cc8ca9c91cada046bb74eb4c43d3e254f57f91068d33c7b44d1a5db6b77a"
+    },
+    "scripts/tests/test_isolated_lane.py": {
+      "role": "test",
+      "sha256": "ca32694f7a59ac90b7e90834302002db912964347b0a06676e9f6a1e79de3cef"
+    },
+    "scripts/tests/test_kit_doc_budgets.py": {
+      "role": "repo-only",
+      "sha256": "700731101c2083afdef71d65ac6d4d01ac0323e6246e4c15300770b4c6c9e11a"
+    },
+    "scripts/tests/test_kit_doctor.py": {
+      "role": "test",
+      "sha256": "ad00b6632d5ed1a0de70a5293d549d5d04a4117c6d9ec6f9075d32031d7c0d28"
+    },
+    "scripts/tests/test_kit_doctor_upgrade_lite.py": {
+      "role": "repo-only",
+      "sha256": "1aba7998e408d645fbe9c3beb55cfa6a88d007441fe4a3020f4a8ae0878d04c4"
+    },
+    "scripts/tests/test_kit_repo_only.py": {
+      "role": "test",
+      "sha256": "15775c99394328879db7ac2d49d547637332aeaec99be8920c1d79d6db837147"
+    },
+    "scripts/tests/test_kitconfig.py": {
+      "role": "test",
+      "sha256": "9483af0be90cccbc98ae54d24829a25ecf783b38987ebc3ea72d6d1ab91a21d4"
+    },
+    "scripts/tests/test_lane_launcher.py": {
+      "role": "test",
+      "sha256": "261595de4542feb57e2688407a7361ea162514e1484f7901ad219883ac65eddd"
+    },
+    "scripts/tests/test_lane_usage.py": {
+      "role": "test",
+      "sha256": "899c9ac6855075fdf48d241e0159c1e99a48fd26d89735b08570db46b45b8747"
+    },
+    "scripts/tests/test_lite_profile_docs.py": {
+      "role": "repo-only",
+      "sha256": "b4ee481a830409b42d10dceccbc9a6e94c10e0c9b9447fd096700798afff93dd"
+    },
+    "scripts/tests/test_live_validation_bundle.py": {
+      "role": "repo-only",
+      "sha256": "b4bc8f29d6e18eb779541e4197e5a9c2b044cfbd94c652bcd9e358c17d911334"
+    },
+    "scripts/tests/test_make_lint.py": {
+      "role": "repo-only",
+      "sha256": "e0d5cd61ac166d2fa33b2ab090d7d206deca5b2897c25b51a51b8ecaec8cf2cf"
+    },
+    "scripts/tests/test_markdown_fences.py": {
+      "role": "test",
+      "sha256": "7a34164dc5a741ad17bd77a8725a7359520a4b1e98fdc488d35e092f578243ab"
+    },
+    "scripts/tests/test_merge_predicate.py": {
+      "role": "test",
+      "sha256": "edb5889c9d99b7ae839a1eaf739887960cc4280132f35a812190362eb8aa7d07"
+    },
+    "scripts/tests/test_mutation_gate.py": {
+      "role": "test",
+      "sha256": "162c16e7ef14198598ccd29f819f06a96caaec54f9cfd2b16ec1fac7359e459d"
+    },
+    "scripts/tests/test_panel_prompt.py": {
+      "role": "test",
+      "sha256": "156d63dbfc3b5ca12cf6542c9c83a1caa2f2999788598f2ced965fed2513bc5d"
+    },
+    "scripts/tests/test_portability.py": {
+      "role": "test",
+      "sha256": "84b555f9a2be4851b518f35a035a6735405b0a33ce736586c8ad37d9513c19a8"
+    },
+    "scripts/tests/test_pr_followup_hook.py": {
+      "role": "test",
+      "sha256": "2ffb456caffacbb7b89f4fc1a1dc4aba1809f611aa3bd6f9b916933477e6fb5b"
+    },
+    "scripts/tests/test_pr_watch.py": {
+      "role": "test",
+      "sha256": "e9e20a466796e97206cb6117e5b567b96445e83cbd9cf35ee539ddcf486a4aa6"
+    },
+    "scripts/tests/test_pre_push_hook.py": {
+      "role": "test",
+      "sha256": "a73b3a7831c5ecd39bb55ca3d19aedbecf14188ac6fe127ed9dd30ecd76a3e56"
+    },
+    "scripts/tests/test_process_group_stop.py": {
+      "role": "test",
+      "sha256": "1fa92ec1461d7733529690b8132c0f1f61d0df3a8a4d688b6065c1a9372adec8"
+    },
+    "scripts/tests/test_reconcile_sessions.py": {
+      "role": "test",
+      "sha256": "6773cf96c703f7bd2c1907ee4e09792c42e7526627f3d5bdcae2a9c880d8f377"
+    },
+    "scripts/tests/test_record_prose.py": {
+      "role": "test",
+      "sha256": "f2965e65eb265785dea0417ac45c047e0e90341f8c0728f75b85219f29607f3c"
+    },
+    "scripts/tests/test_repo_layout.py": {
+      "role": "test",
+      "sha256": "3560dba495462b51d85d68d12dc779616436671558f30553e244b7ffdc76f163"
+    },
+    "scripts/tests/test_review_eval.py": {
+      "role": "repo-only",
+      "sha256": "ad5b425b73e55f5111e6142bb60f25506e50c1962a3e1bd49bea7665c24c0f75"
+    },
+    "scripts/tests/test_runtime_parity_matrix.py": {
+      "role": "repo-only",
+      "sha256": "81faae450e714a5f6acbfbfcb18b81f2f187b52b50f01751f2efba1585ed1110"
+    },
+    "scripts/tests/test_runtime_smoke.py": {
+      "role": "repo-only",
+      "sha256": "c625a0f58f00bb77251a2ad4438b3251f164f759102c34e171515dfbb9b83049"
+    },
+    "scripts/tests/test_session_cleanup.py": {
+      "role": "test",
+      "sha256": "b7b6e739f9fbbc006634a44d19de26ea00c6cb460247363c236a0137a42aacb5"
+    },
+    "scripts/tests/test_skill_routing_eval.py": {
+      "role": "repo-only",
+      "sha256": "50816844599ec7fd3608e0d0e9a4d6543d417603ba3555f79f7c77afc79bd11c"
+    },
+    "scripts/tests/test_state_guard.py": {
+      "role": "test",
+      "sha256": "d26098fab2805a83983a3a7294af40d686eb9c82259b12dc80d84eea7923d2d5"
+    },
+    "scripts/tests/test_subprocess_runner.py": {
+      "role": "test",
+      "sha256": "72255c355101d53d9f612825eb38db771187c01c4f8141785e0c03389b75187c"
+    },
+    "scripts/tests/test_sweep_scratch.py": {
+      "role": "test",
+      "sha256": "823c0af06cdec4601ff4c422554147d397b03d6e95356d5641f278268165973a"
+    },
+    "scripts/tests/test_systemize_artifacts.py": {
+      "role": "test",
+      "sha256": "8775e4a751dc84af1f2d3ccaf1cdcee9fe5e017d10998763c9233154d541a8fc"
+    },
+    "scripts/tests/test_systemize_config.py": {
+      "role": "test",
+      "sha256": "d186d0386be6ed2680ac534d5e569b1e9975a21327c48ec0ccdff928f87a83a6"
+    },
+    "scripts/tests/test_systemize_digest.py": {
+      "role": "test",
+      "sha256": "636d7aee5632dd614143b683cc7e72f12f7a554b4250dedb4113b18a1e0165d9"
+    },
+    "scripts/tests/test_systemize_engines.py": {
+      "role": "test",
+      "sha256": "7a0f8b4a4c8246dfc9718d7ec53ea2d6dd7307fe82e7788d4d351a2fd9b7d78d"
+    },
+    "scripts/tests/test_systemize_heartbeat.py": {
+      "role": "test",
+      "sha256": "aa28ec8a021b3ba73ba900a641dd23b4ddb47ccf310ec1e1ee055dcf2c4cf9d9"
+    },
+    "scripts/tests/test_systemize_support.py": {
+      "role": "test",
+      "sha256": "c4016f68fab2586ae912c993eaec86a25235e878f0fbf65e31d0afcd90a2d8ac"
+    },
+    "scripts/tests/test_tmp_path_cleanup.py": {
+      "role": "test",
+      "sha256": "c6bbf7a725d137733a47b26c605e722e98fcb70060ae64ed8c36023605bba749"
+    },
+    "scripts/tests/test_triage_approval.py": {
+      "role": "test",
+      "sha256": "44030d5693ec83cf8fe84742a8c7ba649455c345e47d2cbd7d72fd001f7afc84"
+    },
+    "scripts/tests/test_triage_caller.py": {
+      "role": "test",
+      "sha256": "637de08cdc1f386056c4122d3f523dd4b656023a36154b36f68cce92c1a76a76"
+    },
+    "scripts/tests/test_triage_canonical.py": {
+      "role": "test",
+      "sha256": "ca4c067266c6702f26f782f4728888489ef572a97debc05b4c889ba99e0ac681"
+    },
+    "scripts/tests/test_triage_config.py": {
+      "role": "test",
+      "sha256": "0d9e756f53d920e0003d2a50544d32cb86aee6e8b415045663c41dcae3e45f6a"
+    },
+    "scripts/tests/test_triage_config_scope.py": {
+      "role": "test",
+      "sha256": "16726062b23b19d85b7767c1cd3911faae17b0a01c8d87339f4f0c7075b725c0"
+    },
+    "scripts/tests/test_triage_engine.py": {
+      "role": "test",
+      "sha256": "fcce1fe514d5cc9213b3d37f7a5d69d3ec97b1029742cfc86c94c49b01a63b50"
+    },
+    "scripts/tests/test_triage_forge_reconcile.py": {
+      "role": "test",
+      "sha256": "93c4317c7abe23880429377032db8722d30aedda5315390ed42ea70b51936598"
+    },
+    "scripts/tests/test_triage_gate.py": {
+      "role": "test",
+      "sha256": "9e03e7c636c3eaec61a8785735b963bf9c450c69453524058733d7550b144b3a"
+    },
+    "scripts/tests/test_triage_inbox.py": {
+      "role": "test",
+      "sha256": "52cd7e105f6ea23a93f16fd255d33f5a93beea2b895e98ed9b96725b217b864b"
+    },
+    "scripts/tests/test_triage_inputs.py": {
+      "role": "test",
+      "sha256": "c0be96c2cb949abb52b65b0d3e47f3ee9f2afde0e5f7ef2e8cd5ebfb124dc1af"
+    },
+    "scripts/tests/test_triage_outcome_receipts.py": {
+      "role": "test",
+      "sha256": "7c560656a70e2b944386ef0bfda368e3fe33df4fcab35500e09466331e133708"
+    },
+    "scripts/tests/test_triage_providers.py": {
+      "role": "test",
+      "sha256": "67ffe7da7cf742652c71eb89032682f987de252e613b808de01994b42b78df1d"
+    },
+    "scripts/tests/test_triage_recovery.py": {
+      "role": "test",
+      "sha256": "e053414677edbf184764da06cf0810183166c4d6f4a3a479d500e1357bd627af"
+    },
+    "scripts/tests/test_triage_state.py": {
+      "role": "test",
+      "sha256": "d046af933dd9258be0601bc5aeb1cf3857f652ff3c3b5c2a2e08267894a5cdf0"
+    },
+    "scripts/tests/test_triage_symlinked_state_gate.py": {
+      "role": "test",
+      "sha256": "8b3a01ca23823c7cc301aaabd3b12e2b2979d1ee55b97a4dbd7db60ac5e63a43"
+    },
+    "scripts/tests/test_triage_worktree_identity.py": {
+      "role": "test",
+      "sha256": "95cfa77bcb8e5fedba1a0795e98369505674267a75c0679bd9a9493c2215d185"
+    },
+    "scripts/triage_friction_log.py": {
+      "required_by": [
+        "scripts/finalize_triage.py"
+      ],
+      "role": "engine",
+      "sha256": "e9b3bbfe22a8e26d0390fe3c10a6814e8f6fbcdbaba6b0297177caf9795e39ac"
+    },
+    "scripts/verify_live_validation_bundle.py": {
+      "role": "repo-only",
+      "sha256": "99dee623c937cd6374b978fd77ac3dbd582ab759bc79b26e91e697cfb329b494"
+    }
+  },
+  "kit_version": 2,
+  "profiles": {
+    "lite": [
+      "docs/agentic-dev-kit/lite/lite-session-start.md",
+      "docs/agentic-dev-kit/lite/lite-wrap-up.md",
+      "docs/agentic-dev-kit/lite/lite-review.md",
+      "docs/agentic-dev-kit/lite/adapters/claude/session-start/SKILL.md",
+      "docs/agentic-dev-kit/lite/adapters/claude/wrap-up/SKILL.md",
+      "docs/agentic-dev-kit/lite/adapters/claude/review/SKILL.md",
+      "docs/agentic-dev-kit/lite/adapters/codex/session-start/SKILL.md",
+      "docs/agentic-dev-kit/lite/adapters/codex/wrap-up/SKILL.md",
+      "docs/agentic-dev-kit/lite/adapters/codex/review/SKILL.md"
+    ]
+  }
+}

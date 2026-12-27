@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# The per-lane state sandbox (see scripts/lib/state_paths/). init.sh also
+# appends these to an adopting repo's .gitignore.
+state/
+.devkit_state_root
+
+# Agent worktrees (created by isolated review lenses) are never committed.
+.claude/worktrees/
+
+# Staged writes from scripts/lib/atomic_write.py. Every path that module
+# controls removes its own temp, but SIGKILL runs no handler — and the debris
+# lands next to the living handoff, which is exactly where the next wrap-up step
+# stages files for commit.
+*.devkit-tmp
+
+# Pipeline reports (triage proposals, systemize digests). Derived scratch from
+# the same runs that write state/: once a sweep lands, every proposal is a
+# tracker issue and every source entry is verbatim in the archive. Tracking them
+# would also be the kit's one narrative path with no doc_budgets tripwire.
+#
+# ANCHORED (#385): unanchored, this would ignore a `reports` directory at any
+# depth, and git does not descend into an excluded directory — so any future
+# nested reports path here would be un-committable with no negation able to
+# reach it. The kit's reports land at the repo root; the line says only that.
+/reports/
+
+# Local config overlay. `kitconfig.load_config()` merges this over
+# config/dev-model.yaml per leaf, so a value that must not enter git — an
+# operator's DM id, a tracker team id — lives here while the tracked file keeps a
+# blank placeholder and its explanatory comment. The tracked file stays the
+# schema of record; this only supplies values.
+config/*.local.yaml
+
+# Claude Code's per-checkout settings overlay: one operator's own permission
+# grants. Before this line it stayed out of git only where the operator's
+# global ignore file named it. init.sh seeds the same line for an adopter.
+.claude/settings.local.json
+
+# macOS directory metadata — never belongs in the repo
+.DS_Store

@@ -64,7 +64,7 @@
     },
     "docs/agentic-dev-kit/lite/lite-session-start.md": {
       "role": "lite",
-      "sha256": "c77f57113badda02f41cf9256a97bef71bc637321f9104f3bde61fe7b8f60e1d"
+      "sha256": "e6bdedffdd97df4dc91ce2d72695ed408abca5e342c2cbb131e60b5eb78e57cf"
     },
     "docs/agentic-dev-kit/lite/lite-wrap-up.md": {
       "role": "lite",
@@ -887,7 +887,7 @@
     },
     "scripts/tests/test_lite_profile_docs.py": {
       "role": "repo-only",
-      "sha256": "b4ee481a830409b42d10dceccbc9a6e94c10e0c9b9447fd096700798afff93dd"
+      "sha256": "3d9ccf47bdc6059324b8cb6b6936b6f94ca9cc95e89f6a3466225bdfb77bd2b5"
     },
     "scripts/tests/test_live_validation_bundle.py": {
       "role": "repo-only",

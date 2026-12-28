@@ -60,7 +60,7 @@
     },
     "docs/agentic-dev-kit/lite/lite-review.md": {
       "role": "lite",
-      "sha256": "12299dd234f28d44865e2760d02379b45794b5fdec1fa16ff0e2538d5e789a2f"
+      "sha256": "39de6cbdfeb84d2503d83fff4ab352bd09473b6d44ee744b3c77a47366174621"
     },
     "docs/agentic-dev-kit/lite/lite-session-start.md": {
       "role": "lite",
@@ -68,7 +68,7 @@
     },
     "docs/agentic-dev-kit/lite/lite-wrap-up.md": {
       "role": "lite",
-      "sha256": "d27e8b6dd85677c24738143c27ccb29724bcbe9c365b10efc97bc9b88fac0d53"
+      "sha256": "753ab8e9dee42cd20f478a8deaf92d17c8efcc274f0529ed4fc9053152c7fd96"
     },
     "docs/agentic-dev-kit/live-validation-evidence.md": {
       "role": "repo-only",
@@ -175,7 +175,7 @@
     },
     "docs/agentic-dev-kit/workflows/wrap-up.md": {
       "role": "workflow",
-      "sha256": "0c5e48dc4aecb3c3aad066ab3ad76dd8ca7cf1879e8292a2643b086d616bf4cd"
+      "sha256": "b6a767e0a7e926fea9541a8c3236fdecd9bf6f737d5e70a1c29c233566ae9d97"
     },
     "docs/agentic-dev-kit/writing-for-agents.md": {
       "role": "doctrine",

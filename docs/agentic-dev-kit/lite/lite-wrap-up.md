@@ -282,10 +282,10 @@ current directory.
      ```
 
      **Classify each path before opening it — do not read the list unconditionally.**
-     A wrap-up runs in repos that hold private exports, generated reports, personal
-     data, and `.env`-shaped files, and `--exclude-standard` only omits
-     what `.gitignore` already covers, so restricted data reaches this list exactly
-     when someone forgot to ignore it. Reading such a file to decide whether to
+     A wrap-up runs in repos that hold private exports, customer and contact data,
+     other personal data, generated reports, and `.env`-shaped files, and
+     `--exclude-standard` only omits what `.gitignore` already covers, so restricted
+     data reaches this list exactly when someone forgot to ignore it. Reading such a file to decide whether to
      stage it pulls it into the agent's context, a transcript, and possibly a tool
      call — an exposure that staging discipline does not undo. **For anything whose
      path indicates protected content, do not open it:** treat it as not-for-this-

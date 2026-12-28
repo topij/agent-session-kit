@@ -4273,10 +4273,12 @@ def test_every_command_the_contract_prescribes_is_allowed_by_the_shipped_profile
         "git restore",
     ):
         assert any(command.startswith(expected) for command in commands), expected
+    # The contract names the engines directory of this install, not the kit's own.
+    pr_watch = f"uv run {ENGINE_DIR.relative_to(REPO_ROOT).as_posix()}/pr_watch.py "
     for command in commands:
         # These operations go through the issuer hook. The raw forms have a
         # deny rule so a missing hook cannot grant an unscoped command.
-        if command.startswith(("gh ", "git commit ", "uv run scripts/pr_watch.py ")):
+        if command.startswith(("gh ", "git commit ", pr_watch)):
             assert any(command.startswith(prefix) for prefix in denied), command
         else:
             assert any(command.startswith(prefix) for prefix in allowed), command

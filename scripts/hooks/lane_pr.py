@@ -70,6 +70,16 @@ class Request:
     selector: str | None = None
 
 
+def refuse_expansion(option: str, value: str, instead: str) -> None:
+    """The words reach git or gh as text, so an expansion would land unexpanded.
+
+    Quoting is gone after the split: a literal `$` in single quotes looks the same as
+    one the shell would have expanded, so every `$` and backtick is refused.
+    """
+    if "$" in value or "`" in value:
+        raise Refused(f"{option} takes plain text without $ or backticks, which are not expanded here: {instead}")
+
+
 def creation(args: list[str], repo: str, branch: str, base: str) -> Request:
     options = {}
     while args:
@@ -86,6 +96,7 @@ def creation(args: list[str], repo: str, branch: str, base: str) -> Request:
         raise Refused("PR creation requires the issued base and head")
     if "--body-file" not in options:
         raise Refused("PR creation requires --body-file")
+    refuse_expansion("--title", options.get("--title", ""), "use a plain title")
     command = ["gh", "pr", "create", "--repo", repo, "--base", base, "--head", branch, "--body-file", "-"]
     command.extend(["--title", options["--title"]] if "--title" in options else ["--fill"])
     if "--draft" in options:
@@ -101,6 +112,7 @@ def request(words: list[str], repo: str, branch: str, base: str) -> Request:
         if len(words) == 4 and words[2] == "-F":
             return Request(["git", "commit", "-F", "-"], filename=words[3])
         if len(words) == 4 and words[2] == "-m":
+            refuse_expansion("-m", words[3], "write the message to a file and use git commit -F <file>")
             return Request(words)
         raise Refused("use git commit -F <lane-file> or -m <message>")
     if not repo:

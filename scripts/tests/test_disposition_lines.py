@@ -1,13 +1,13 @@
 """``lib/disposition_lines.py``: the typed line grammar and how a route opens.
 
 The grammar's own cases, as systemize counts them, are in ``test_systemize_digest.py``.
-These cover what #1602 added on top: naming a finding, and telling a record route.
+These cover what #1602 added on top: naming a finding, and telling a record route. They
+run in an install without the systemize package, so the test that compares the search
+with systemize's own count is in that file too.
 """
 
 from __future__ import annotations
 
-import itertools
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -19,8 +19,7 @@ from _repo_layout import engine_dir  # noqa: E402
 
 sys.path.insert(0, str(engine_dir(Path(__file__)) / "lib"))
 
-from disposition_lines import LINE, recorded_findings  # noqa: E402
-from systemize.normalize import unfenced  # noqa: E402
+from disposition_lines import recorded_findings  # noqa: E402
 
 
 @pytest.mark.parametrize(
@@ -67,6 +66,7 @@ def test_the_separator_before_the_route_does_not_hide_it(separator: str) -> None
         "adversarial F1 LOW: accept — recording the head before the push",
         "adversarial F1 LOW: accept — records are now pinned",
         "adversarial F1 LOW: accept — record the receipt first",
+        "adversarial F1 LOW: accept — recordedly fixed",
         # Past the opening words a route is prose, a documented limit.
         "adversarial F1 LOW: accept — fixed in abc1234; the rest recorded: scripts/x.py:3",
         # A dispute names no route.
@@ -161,39 +161,3 @@ def test_emphasis_and_code_marks_inside_a_record_line_do_not_hide_it(line: str) 
 def test_a_finding_recorded_twice_is_named_once() -> None:
     line = "correctness F2 LOW: accept — recorded: x"
     assert recorded_findings(f"{line} <!-- n -->\n{line}") == ["correctness F2"]
-
-
-def _records_systemize_counts(text: str) -> list[str]:
-    """The findings whose line that reader counts, and whose route's first words are the
-    record words, judged by the words and not by the pattern under test."""
-    names = []
-    for match in LINE.finditer(unfenced(text)):
-        words = re.findall(r"[a-z0-9]+", match[0][match.end("stance") - match.start():].lower())
-        if match["stance"].lower() == "accept" and (
-            words[:1] == ["recorded"] or words[:2] == ["record", "route"]
-        ):
-            names.append(f"{match['lens']} F{match['n']}")
-    return names
-
-
-_PIECES = ("<!--", "-->", "<!-- a -->", "<!-->", "<!--->", "`", "**", "```", "~~~", "\n", "\n> ",
-           "> ", "- ", "note ", '"', "adversarial F1 LOW: accept — ")
-
-
-@pytest.mark.parametrize("route", ["recorded: x", "record route: x"])
-def test_a_record_systemize_counts_is_found_or_stands_beside_a_comment_marker(route: str) -> None:
-    """The backfill's reader judges fences and cuts comments out before it counts a line.
-    Whatever stands before a record line or inside it, a record that reader counts is one
-    the search finds, or the text holds the marker ``check_record_route`` refuses."""
-    line = f"correctness F2 LOW: accept — {route}"
-    lines = {line} | {line[:at] + piece + line[at:] for piece in _PIECES for at in range(len(line))}
-    counted = hidden = 0
-    for size in range(3):
-        for before in itertools.product(_PIECES, repeat=size):
-            for text in ("".join(before) + end for end in lines):
-                for name in _records_systemize_counts(text):
-                    counted += 1
-                    if name not in recorded_findings(text):
-                        hidden += 1
-                        assert "<!--" in text, text
-    assert counted and hidden, "the pieces no longer reach both halves of the rule"

@@ -112,7 +112,7 @@
     },
     "docs/agentic-dev-kit/workflows/parallel-headless.md": {
       "role": "workflow",
-      "sha256": "02afb199aea8c8a18d2e3a9437783491b732cfe43386882a03a354e61ae7f114"
+      "sha256": "bf78d1d09a28fe5b7957857146137e3a1fde6ef107d9250bf172fd65a566df7d"
     },
     "docs/agentic-dev-kit/workflows/parallel.md": {
       "role": "workflow",
@@ -251,7 +251,7 @@
     },
     "scripts/hooks/lane_pr.py": {
       "role": "hook",
-      "sha256": "fdba78badaef0909c726b5f1d8086fc883fae6e4f39fa186a2d32db55edfd366"
+      "sha256": "46a2733f4ada6428caebc312364306729795ab77d76ae1f91f3b43082e5d4bd7"
     },
     "scripts/hooks/lane_push.py": {
       "role": "hook",
@@ -843,7 +843,7 @@
     },
     "scripts/tests/test_disposition_lines.py": {
       "role": "test",
-      "sha256": "2b9c89d36f7618aebe31226031492a12a16a422a8995727b6f53349b625c716f"
+      "sha256": "d606b9079cd0f01466b83289ab6a386565e7439a396c95ac9ea07fa81993b619"
     },
     "scripts/tests/test_finalize_triage.py": {
       "role": "test",
@@ -879,7 +879,7 @@
     },
     "scripts/tests/test_lane_launcher.py": {
       "role": "test",
-      "sha256": "c71a0785495f8a04b719e4a03c4f85910895fc1a3fb52a32c52880f22efbae51"
+      "sha256": "d61a77712a5647db9ebf16d3eb4b67ae5976462f346bb49999e45ab33e789fa1"
     },
     "scripts/tests/test_lane_usage.py": {
       "role": "test",
@@ -987,7 +987,7 @@
     },
     "scripts/tests/test_systemize_digest.py": {
       "role": "test",
-      "sha256": "636d7aee5632dd614143b683cc7e72f12f7a554b4250dedb4113b18a1e0165d9"
+      "sha256": "617b16dcb7dee4f48a501fa2e5554b05a25c0d96310d07819421017de635139c"
     },
     "scripts/tests/test_systemize_engines.py": {
       "role": "test",

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import itertools
+import re
 import sys
 from copy import deepcopy
 from dataclasses import replace
@@ -13,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _repo_layout import engine_dir  # noqa: E402
 
 sys.path.insert(0, str(engine_dir(Path(__file__)) / "lib"))
+from disposition_lines import LINE, recorded_findings  # noqa: E402
 from systemize import identity, normalize  # noqa: E402
 from systemize.config import load_settings  # noqa: E402
 from systemize.errors import SystemizeError  # noqa: E402
@@ -541,3 +544,39 @@ def test_verify_recomputes_panel_findings_and_the_tally(tmp_path) -> None:
     tallied["reviewer_tally"]["sources"][0]["refuted"] = 1
     with pytest.raises(SystemizeError, match="reviewer_tally"):
         normalize.verify(tallied, expected, "candidate")
+
+
+def _records_systemize_counts(text: str) -> list[str]:
+    """The findings whose line that reader counts, and whose route's first words are the
+    record words, judged by the words and not by the pattern under test."""
+    names = []
+    for match in LINE.finditer(normalize.unfenced(text)):
+        words = re.findall(r"[a-z0-9]+", match[0][match.end("stance") - match.start():].lower())
+        if match["stance"].lower() == "accept" and (
+            words[:1] == ["recorded"] or words[:2] == ["record", "route"]
+        ):
+            names.append(f"{match['lens']} F{match['n']}")
+    return names
+
+
+_PIECES = ("<!--", "-->", "<!-- a -->", "<!-->", "<!--->", "`", "**", "```", "~~~", "\n", "\n> ",
+           "> ", "- ", "note ", '"', "adversarial F1 LOW: accept — ")
+
+
+@pytest.mark.parametrize("route", ["recorded: x", "record route: x"])
+def test_a_record_systemize_counts_is_found_or_stands_beside_a_comment_marker(route: str) -> None:
+    """The backfill's reader judges fences and cuts comments out before it counts a line.
+    Whatever stands before a record line or inside it, a record that reader counts is one
+    the search finds, or the text holds the marker ``check_record_route`` refuses."""
+    line = f"correctness F2 LOW: accept — {route}"
+    lines = {line} | {line[:at] + piece + line[at:] for piece in _PIECES for at in range(len(line))}
+    counted = hidden = 0
+    for size in range(3):
+        for before in itertools.product(_PIECES, repeat=size):
+            for text in ("".join(before) + end for end in lines):
+                for name in _records_systemize_counts(text):
+                    counted += 1
+                    if name not in recorded_findings(text):
+                        hidden += 1
+                        assert "<!--" in text, text
+    assert counted and hidden, "the pieces no longer reach both halves of the rule"

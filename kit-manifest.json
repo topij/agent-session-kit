@@ -879,7 +879,7 @@
     },
     "scripts/tests/test_lane_launcher.py": {
       "role": "test",
-      "sha256": "d61a77712a5647db9ebf16d3eb4b67ae5976462f346bb49999e45ab33e789fa1"
+      "sha256": "d8b2ad5793e9446e296698baf34f6eeebb9f3dc6a3bb41e06ca9eb31d498f2d6"
     },
     "scripts/tests/test_lane_usage.py": {
       "role": "test",

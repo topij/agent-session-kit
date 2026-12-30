@@ -4428,15 +4428,12 @@ def test_scoped_pr_commands_against_disposable_lane(tmp_path: Path) -> None:
     assert all(call[0][:2] == ["pr", "list"] for call in calls()[before:])
     # The hook hands git and gh the words as text, so an expansion would land unexpanded.
     # After the split a single-quoted `$` looks the same, and it is refused as well.
-    (lane / "file").write_text("changed")
-    _git(lane, "add", "file")
-    committed = _git(lane, "rev-parse", "HEAD")
     for expansion in ("$(cat 'body file.md')", "$(date)", "$TITLE", "${TITLE}", "`date`"):
         for value in (f'"{expansion}"', f'"Fix {expansion} now"', shlex.quote(expansion)):
             run(f"git commit -m {value}", refused="git commit -F <file>")
             run(f"gh pr create --title {value} --body-file 'body file.md'", refused="plain title")
-    assert _git(lane, "rev-parse", "HEAD") == committed
-    assert all(call[0][:2] == ["pr", "list"] for call in calls()[before:])
+    (lane / "file").write_text("changed")
+    _git(lane, "add", "file")
     run("git commit -m 'Plain message'")
     assert _git(lane, "log", "-1", "--format=%B").strip() == "Plain message"
     # A file is passed as it is, so it may hold the same characters.

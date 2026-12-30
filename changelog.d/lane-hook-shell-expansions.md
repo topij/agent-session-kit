@@ -10,5 +10,6 @@ difference, because the hook can't tell them apart.
   and uses `git commit -F <file>`. A title has to do without it.
 - Change any lane prompt of your own that tells a lane to use `-m "$(...)"` or
   `--title "$(...)"`.
-- Take `test_disposition_lines.py` and `test_systemize_digest.py` together. The first no
-  longer needs the `systemize` package, and its one test that does is now in the second.
+- `test_disposition_lines.py` no longer needs the `systemize` package. The test that
+  compares the search with systemize's count is now in `test_systemize_digest.py`: take
+  that file too if your install has the package, and leave it out if not.

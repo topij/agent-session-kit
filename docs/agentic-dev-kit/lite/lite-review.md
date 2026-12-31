@@ -41,8 +41,7 @@ content (private exports, customer or contact data, other personal data, generat
 reports, `.env`-shaped files) is not opened and is not part of the change: say you
 skipped it and why, and ask the operator if it genuinely belongs.
 
-Then read every changed hunk in full, even one you think you know, and every other new
-file that belongs to the change.
+Then read the whole change, its new files too, and even a hunk you think you know.
 
 ## 2 · Ask what it says
 
@@ -54,8 +53,7 @@ assume it works and ask what it says — stale comments, claims that overstate w
 
 Then check the changed lines for plain defects:
 
-- a branch, case or input the change does not handle — an empty value, a missing
-  file, an error path;
+- a case the change does not handle — an empty value, a missing file, an error path;
 - a value computed and then ignored, or used before it is set;
 - a name, path or key that differs between where it is written and where it is read;
 - a comment, doc line or message elsewhere in the repository that the change makes
@@ -63,7 +61,9 @@ Then check the changed lines for plain defects:
 - a stray or missing code fence in a Markdown file the change adds or edits:
   ``git show ':<path>' | grep -c '^ *```'`` counts the fence lines of a staged file, and
   the `grep` alone those of one not staged. On an odd number, read every fence in the file:
-  one without its pair is a finding. `fatal:` is a failed read, not a zero.
+  one without its pair is a finding. An even number is no proof that they pair. `fatal:` is
+  a failed read, not a zero. Never put a path that holds a single quote in the command: read
+  that file's fences yourself.
 
 ## 3 · Back every claim with a command
 
@@ -211,8 +211,8 @@ Report, in this order:
    `Verdict: findings`.
 ```
 
-If the runtime cannot start an isolated reviewer, say so to the operator, answer the
-prompt's questions yourself in this session, and record the verdict as
+If the runtime cannot start an isolated reviewer, say so to the operator, follow the
+prompt yourself in this session, its rules included, and record the verdict as
 `not independent`. Do not describe that pass as a fresh-context review.
 
 ### Two passes, then ask the operator

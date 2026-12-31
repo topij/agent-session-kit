@@ -778,11 +778,11 @@ down the sha its `kit commit:` line prints too, for the install's pull request. 
   `profile: lite`, this is a re-run: its keys are L1's answers, and L3 keeps the file.
   Judge it now by the lite `wrap-up`'s configuration stops: every copy for a key
   outside the schema or given twice, a section of the wrong shape, an unusable
-  `vcs.protected_branch` and copies naming different branches, and the working tree's
-  copy for a `backlog` the lite `session-start`'s *Backlog* block reports `unusable:`,
-  since that block reads only that copy, and for a `backlog.path` naming the plan or
-  the friction log. Settle each with the operator, and commit the corrected file
-  with the install, or the first wrap-up after it refuses to start.
+  `vcs.protected_branch`, copies naming different branches and a `review` key the risk tier
+  stops on; and the working tree's copy for a `backlog` the lite `session-start`'s *Backlog*
+  block, which reads only that copy, reports `unusable:`, and for a `backlog.path` naming
+  the plan or the friction log. Settle each with the operator, and commit the corrected
+  file with the install, or the first wrap-up after it refuses to start.
 - **`AGENTS.md` and `CLAUDE.md`.** Note which exist, and whether `CLAUDE.md` imports
   `AGENTS.md` (an `@AGENTS.md` line).
 

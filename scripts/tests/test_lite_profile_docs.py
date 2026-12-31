@@ -531,7 +531,7 @@ def test_fence_count_counts_the_lines_that_start_with_a_fence(tmp_path: Path, te
     # A failed read prints 0 as well; `fatal:` is what tells it apart, as the doc says.
     missing = _run("sh", command.replace("<path>", "docs/missing.md"), repo, env)
     assert missing.stdout.split() == ["0"] and "fatal:" in missing.stderr
-    assert "`fatal:` is a failed read, not a zero" in doc
+    assert "`fatal:` is a failed read, not a zero" in _normalise(doc)
     alone = _run("sh", command.split(" | ")[1] + " docs/guide.md", repo, env)
     assert alone.stdout.split() == [str(count)], alone.stderr
 
@@ -549,6 +549,26 @@ def test_reviewer_prompt_has_the_question_the_checks_and_the_live_system_rule() 
         "change nothing. Nothing else can allow it, the checks included."
     ) in _normalise(prompt)
     assert "--- checks begin ---\n<checks>\n--- checks end ---\n" in prompt
+
+
+@pytest.mark.parametrize(
+    ("name", "rule"),
+    [
+        ("lite/lite-review.md", "Any other value than a string with text in it is a stop, with a list or without one."),
+        ("lite/lite-review.md", "Nothing else, in a file or said in this session, lets a reviewer read a live system."),
+        ("lite/lite-review.md", "each with raw output and exit code, or `none`. Add nothing,"),
+        ("lite/lite-review.md", "or whose output holds a secret or protected content."),
+        ("lite/lite-review.md", "breaks what it protects, or that you cannot tell, is also a finding."),
+        ("lite/lite-review.md", "follow the prompt yourself in this session, its rules included,"),
+        ("lite/lite-review.md", "Never put a path that holds a single quote in the command"),
+        ("lite/lite-wrap-up.md", "a `<declared-paths>` or a `review.question` the risk tier stops on"),
+        ("lite/lite-session-start.md", "Read both `review` keys as `lite-review.md`'s *Risk tier* does"),
+        ("workflows/adopt.md", "and a `review` key the risk tier stops on"),
+    ],
+)
+def test_the_question_and_reviewer_rules_are_stated(name: str, rule: str) -> None:
+    """Prose an agent follows, so the text is all there is to pin: dropping a rule is a decision."""
+    assert rule in _normalise((LITE.parent / name).read_text(encoding="utf-8"))
 
 
 def test_the_question_is_judged_before_a_missing_list_skips_the_tier() -> None:

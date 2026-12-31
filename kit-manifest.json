@@ -60,7 +60,7 @@
     },
     "docs/agentic-dev-kit/lite/lite-review.md": {
       "role": "lite",
-      "sha256": "c27082b9fb10c7a87e129c8effc26122f97140103ea6db920e6b437324bd9063"
+      "sha256": "11d7dd5a6d0bde91e7be98cf26a7d2056bcb13c6c8544dd76c87b873f272cbab"
     },
     "docs/agentic-dev-kit/lite/lite-session-start.md": {
       "role": "lite",
@@ -108,7 +108,7 @@
     },
     "docs/agentic-dev-kit/workflows/adopt.md": {
       "role": "workflow",
-      "sha256": "009b9f6952ed5c242fd3ed8d87201155a59c10ec8afa9b86d30284ddffd2f458"
+      "sha256": "f293f5b2f9574332ce46cc10ae82b6142a2e79273e55c6554482283ccd83cd02"
     },
     "docs/agentic-dev-kit/workflows/parallel-headless.md": {
       "role": "workflow",
@@ -887,7 +887,7 @@
     },
     "scripts/tests/test_lite_profile_docs.py": {
       "role": "repo-only",
-      "sha256": "d826407d141c2d10a12717185fbaba5f39ab033a8dfa808c8e84e6889d3c17b5"
+      "sha256": "43e916288ee13347217aa7ef2a63c8eacc7b7276d6a7fe7af87cfdef6e934d4f"
     },
     "scripts/tests/test_live_validation_bundle.py": {
       "role": "repo-only",

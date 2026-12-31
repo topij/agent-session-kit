@@ -1,0 +1,30 @@
+## Lite review: a question of your own, a rule about live systems, and a count of code fences
+
+ADDED (config key): `review.question`, read only by the lite profile (#5). It is one
+optional string: what every review of a declared path must answer, such as the promise a
+change must not break. The reviewer gets it word for word, from the committed config, and
+answers it first. Without `review.safety_critical_paths` no reviewer runs, so the key does
+nothing. A blank value, or anything but a string, stops the lite `review` and `wrap-up`,
+and the lite `session-start` reports the risk tier as `unreadable`.
+
+CHANGED: the risk tier's reviewer stays off every live system the repository describes,
+unless `review.question` says it may read one, and then it changes nothing. It names the
+command it would have run instead. The author can hand it commands that already ran, with
+their raw output and nothing added.
+
+ADDED: the basic review, which every change gets, counts the code fences in each Markdown
+file that the change adds or edits (#6). An odd number is a finding.
+
+FIXED (#24): the check before the go-ahead lists a new file that was never staged, and on
+a branch with no commit yet the `### review` section is read from the staged `AGENTS.md`.
+
+What to do: take the new `lite-review.md`, `lite-wrap-up.md` and `lite-session-start.md`
+together, **before** you add the key, because an older `wrap-up` stops on a key it does not
+know. If your reviewers should read a live system, say so in the question:
+
+```yaml
+review:
+  safety_critical_paths:
+    - docs/deploy.md
+  question: "Can this change lock us out of the server? You may read the live server, changing nothing."
+```

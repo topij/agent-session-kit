@@ -748,15 +748,14 @@ down the sha its `kit commit:` line prints too, for the install's pull request. 
 - **Paths whose changes need more than a same-context review?** Access control,
   firewall or tunnel config, deploy scripts and their runbooks. Ask the operator; the
   answer becomes `review.safety_critical_paths` and turns on the risk tier in
-  `lite-review.md`. No answer leaves it out.
+  `lite-review.md`. No answer leaves it out. With such paths, ask what a change to them must
+  never break, and whether a reviewer may read a live system: that is `review.question`.
 - **Does a branch take changes only through pull requests?** Ask the operator; Git
   does not record it. The branch becomes `vcs.protected_branch`, and the lite `wrap-up`
-  then commits on a session branch and opens the pull request. No such branch leaves
-  the key out, and the lite `wrap-up` reads its absence from every copy of the config
-  (committed, staged and working tree) as "takes direct commits": it commits to the
-  branch checked out without asking. A copy that names the branch protects it, so
-  deleting the key from the working tree alone does not open direct commits. Write no key the L3 config below
-  does not have; the lite `wrap-up` refuses to start on one.
+  then commits on a session branch and opens the pull request. Without the key in any
+  copy of the config (committed, staged or working tree), it commits to the branch
+  checked out without asking. Write no key the L3 config below does not have; the lite
+  `wrap-up` refuses to start on one.
 - **Reads a session here needs that the lite docs do not make?** A deploy-state check,
   pull requests or issues across related repositories, a roadmap's current phase. Each
   becomes a repository source in the `AGENTS.md` section L3 writes, under the workflow
@@ -872,6 +871,7 @@ friction:
 review:
   safety_critical_paths:   # optional; patterns as lite-review.md's *Risk tier* matches them
     - "<path or pattern>"
+  question: "<what every review of those paths must answer>"   # optional; keep the double quotes
 vcs:
   protected_branch: <branch>   # optional; the branch that takes changes only through pull requests
 backlog:

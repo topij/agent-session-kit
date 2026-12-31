@@ -12,7 +12,8 @@ are pinned to `review.fallback_panel.lenses` in `config/dev-model.yaml` the same
 The second half runs the lite docs' shell blocks, taken from the docs as written,
 against fixture repositories: the `base` blocks on a readable and an unreadable
 `HEAD`, the wrap-up's commit-split check, the risk tier's declared-path check, and the
-commands its two review passes read the change with.
+commands its two review passes read the change with. The fence count and the check
+before the go-ahead run the same way.
 It also runs the lite session-start's *Backlog* block against fixture backlogs and
 configs: the declared form of the key, the plain-path rules, Markdown the block must
 read or skip, and the stories it reports, blocks and picks. Last, `adopt.md`'s lite
@@ -456,8 +457,12 @@ def test_second_review_pass_reads_only_the_fixes(tmp_path: Path) -> None:
     (repo / "docs/deploy.md").write_text("reviewed line\n", encoding="utf-8")
     (repo / "deploy/new.conf").write_text("moved line\n", encoding="utf-8")
     _git(repo, env, "add", "docs/deploy.md", "deploy/new.conf")
+    # A committed file the change moves: the first command shows its content too (#24).
+    _git(repo, env, "mv", "deployment.md", "docs/moved.md")
     reviewed = run(first)
     assert "+reviewed line" in reviewed and "+moved line" in reviewed
+    assert "+++ b/docs/moved.md" in reviewed and "rename to" not in reviewed
+    assert "rename to docs/moved.md" in run(first.replace("--no-renames", "--find-renames"))
 
     that_id = run(save).strip()
     assert run(second, that_id) == "", "nothing is fixed yet"
@@ -477,6 +482,74 @@ def test_second_review_pass_reads_only_the_fixes(tmp_path: Path) -> None:
     assert "+reviewed line" in run(first)
     renames = run(second.replace("--no-renames", "--find-renames"), that_id)
     assert "rename to docs/new.conf" in renames and "moved line" not in renames
+
+
+def test_the_check_before_the_go_ahead_lists_a_new_file_nobody_staged(tmp_path: Path) -> None:
+    """`git diff`, which it replaced, lists no untracked file (#24)."""
+    text = (LITE / "lite-review.md").read_text(encoding="utf-8")
+    (check,) = re.findall(r"`(git -C <repository root> status[^`]*)`", text)
+    repo, env = _risk_fixture(tmp_path)
+    # A user's setting that hides untracked files does not blind the check.
+    _git(repo, env, "config", "status.showUntrackedFiles", "no")
+
+    def run() -> list[str]:
+        result = _run("sh", check.replace("<repository root>", f"'{repo}'"), tmp_path, env)
+        assert result.returncode == 0, result.stderr
+        return result.stdout.splitlines()
+
+    (repo / "docs/deploy.md").write_text("fixed\n", encoding="utf-8")
+    (repo / "fix").mkdir()
+    (repo / "fix/new.md").write_text("fixed\n", encoding="utf-8")
+    assert run() == [" M docs/deploy.md", "?? fix/new.md"]
+    _git(repo, env, "add", "docs/deploy.md", "fix/new.md")
+    assert run() == ["M  docs/deploy.md", "A  fix/new.md"]
+
+
+@pytest.mark.parametrize(
+    ("text", "count"),
+    [
+        ("# Guide\n\n```sh\nls\n```\n\n1. Step\n\n   ```sh\n   ls\n   ```\n", 4),
+        ("# Guide\n\n```sh\nls\n```\n\nText.\n```\n\n```sh\nls\n```\n", 5),
+        ("# Guide\n\nText with ``` inside a line.\n", 0),
+    ],
+    ids=["paired", "stray", "none"],
+)
+def test_fence_count_is_odd_only_for_a_stray_fence(tmp_path: Path, text: str, count: int) -> None:
+    """The basic review's count (#6), staged from a subdirectory and unstaged with `grep` alone."""
+    doc = (LITE / "lite-review.md").read_text(encoding="utf-8")
+    (command,) = re.findall(r"``(git show ':<path>' \| grep [^\n]*?'\^ \*```')``", doc)
+    repo, env = _risk_fixture(tmp_path)
+    (repo / "docs/guide.md").write_text(text, encoding="utf-8")
+    _git(repo, env, "add", "docs/guide.md")
+    staged = _run("sh", command.replace("<path>", "docs/guide.md"), repo / "deploy", env)
+    assert staged.stdout.split() == [str(count)], staged.stderr
+    alone = _run("sh", command.split(" | ")[1] + " docs/guide.md", repo, env)
+    assert alone.stdout.split() == [str(count)], alone.stderr
+
+
+def test_reviewer_prompt_has_the_question_the_checks_and_the_live_system_rule() -> None:
+    """Each placeholder the doc explains is in the prompt once, and the rule is in it (#5)."""
+    doc = (LITE / "lite-review.md").read_text(encoding="utf-8")
+    (prompt,) = re.findall(r"^```text\n(You are reviewing.*?)^```", doc, re.M | re.S)
+    for name in ("<stance>", "<question>", "<checks>"):
+        assert prompt.count(name) == 1, name
+        assert f"- `{name}`: " in doc, name
+    assert (
+        "Do not log in to, or run a command against, any live system the repository describes, "
+        "unless this repository's own question above says you may; then run only commands that "
+        "change nothing."
+    ) in _normalise(prompt)
+
+
+def test_lite_question_key_is_in_the_wrap_up_schema_and_the_adopt_template() -> None:
+    """The wrap-up refuses a key outside its schema list, so the key must be on it (#5)."""
+    wrap_up = _normalise((LITE / "lite-wrap-up.md").read_text(encoding="utf-8"))
+    assert "`review.safety_critical_paths`, `review.question`, `vcs.protected_branch`" in wrap_up
+    template = re.search(r"^```yaml\n(profile: lite\n.*?)^```", ADOPT.read_text(encoding="utf-8"), re.M | re.S)
+    assert template, "adopt.md's lite config template is missing"
+    review = yaml.safe_load(template.group(1))["review"]
+    assert set(review) == {"safety_critical_paths", "question"}
+    assert isinstance(review["question"], str)
 
 
 # The lite session-start's *Backlog* block (#1399), run against a backlog in the

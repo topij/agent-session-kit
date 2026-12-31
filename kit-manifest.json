@@ -60,15 +60,15 @@
     },
     "docs/agentic-dev-kit/lite/lite-review.md": {
       "role": "lite",
-      "sha256": "8a9213c613193ea30677038a6a21809e2f9a4f1a4e48132df7a17318cfc667b7"
+      "sha256": "8e9a3a1b0ed2d23f46f22efa9bdce1872d5835883560e670e8c88fb2e4a8ddb8"
     },
     "docs/agentic-dev-kit/lite/lite-session-start.md": {
       "role": "lite",
-      "sha256": "e6bdedffdd97df4dc91ce2d72695ed408abca5e342c2cbb131e60b5eb78e57cf"
+      "sha256": "264f62caa48b478e7a3fc5b94cdb52efaccf2c9ad099ff0cd734a740c8000bec"
     },
     "docs/agentic-dev-kit/lite/lite-wrap-up.md": {
       "role": "lite",
-      "sha256": "62deb5b4083b106e9a97ce2fb7af9e33b2aa130d42441dc1a0e9dac0204f01e3"
+      "sha256": "08746d5e1aced840995540d9efff8394dc74a4e27f1978e9113633399268cba8"
     },
     "docs/agentic-dev-kit/live-validation-evidence.md": {
       "role": "repo-only",
@@ -108,7 +108,7 @@
     },
     "docs/agentic-dev-kit/workflows/adopt.md": {
       "role": "workflow",
-      "sha256": "25b25c2e17fa2b79cdaa9e7468e3ccdee00f06cd4c82f961a8e0b3a3096df41a"
+      "sha256": "009b9f6952ed5c242fd3ed8d87201155a59c10ec8afa9b86d30284ddffd2f458"
     },
     "docs/agentic-dev-kit/workflows/parallel-headless.md": {
       "role": "workflow",
@@ -887,7 +887,7 @@
     },
     "scripts/tests/test_lite_profile_docs.py": {
       "role": "repo-only",
-      "sha256": "5b4406f92676919910c07cb030d026936b68c355116f51e6c851690c3a68394d"
+      "sha256": "948c3bc34935800244426f65729c3e12f97407d3ff7a9cabfd9854f0d68b54d3"
     },
     "scripts/tests/test_live_validation_bundle.py": {
       "role": "repo-only",

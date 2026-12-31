@@ -346,7 +346,7 @@ current directory.
    none; any other value is a failed command, so stop and tell the operator. `:(top)`
    and `:/` match from the repository root wherever the shell is. When either prints
    `0`, there is nothing for one of the two commits: commit once. When the risk tier
-   ran, commit once as well, so no declared path lands in a commit without its
+   ran, commit once as well, so all it reviewed lands in the commit with the
    `Risk-review:` trailer ([`lite-review.md`](lite-review.md), *Risk tier*).
 
    For two, unstage `<handoff>` and `<friction-log>` first

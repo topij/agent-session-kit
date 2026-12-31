@@ -622,17 +622,44 @@ def test_the_operator_is_asked_in_each_of_the_four_cases_and_strict_is_always_on
     """At fresh, a commit goes in without a go-ahead only when none of the listed cases holds."""
     doc = (LITE / "lite-review.md").read_text(encoding="utf-8")
     section = doc.split("### Ask the operator\n", 1)[1].split("\n### ", 1)[0]
-    assert "by the severity the reviewer gave, also where you disagree:" in _normalise(section)
+    assert "by the severity the reviewer gave, also where you disagree." in _normalise(section)
+    assert "No severity, or any but the three, counts as a high: - the level is strict" in _normalise(section)
+    # Nothing between the cases and what follows, such as an exception to them.
+    assert "has read its fix. Show them every report, how each finding was settled," in _normalise(section)
+    assert section.rstrip().endswith("When none of them holds, commit without asking.")
     assert re.findall(r"^- (.*)$", section, re.M) == [
         "the level is strict, or the repository's own section asks for a go-ahead;",
         "a pass had no isolated reviewer;",
-        "a pass reported a high, even one that is fixed now;",
+        "a pass reported a high, even one that is fixed now, or left the question unanswered;",
         "a medium is not fixed, or no independent reviewer has read its fix.",
     ]
     assert "Commit only on their explicit go-ahead, given in this session after they have seen it all." in _normalise(
         section
     )
-    assert "| **strict** | the same as fresh | always |" in doc
+    assert re.findall(r"^\| \*\*(\w+)\*\* \|.*\| (.*) \|$", doc, re.M) == [
+        ("basic", "no"),
+        ("fresh", "only when *Ask the operator* says so"),
+        ("strict", "always"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("name", "rule"),
+    [
+        ("lite-review.md", "or `none` when only you or the operator raised the level."),
+        ("lite-review.md", "there is no third pass, also when a fix raised the level."),
+        ("lite-review.md", "a full read each time or a go-ahead at fresh too, never for less."),
+        ("lite-review.md", "When the operator was not asked, add `, no go-ahead asked`."),
+        ("lite-review.md", "`not independent` that a pass had no isolated reviewer, and the body says which."),
+        ("lite-review.md", "A change lowered to basic has no trailer."),
+        ("lite-review.md", "Level: <basic | fresh | strict>, <the paths that decided it, or who raised or lowered it and why>"),
+        ("lite-wrap-up.md", "A level the operator asked for counts too, also without `<declared-paths>`."),
+        ("lite-session-start.md", "`Risk tier: configured — strict: <paths | none>; fresh: <paths | none>` when a list has"),
+    ],
+)
+def test_the_rest_of_the_level_rules_are_stated(name: str, rule: str) -> None:
+    """What each pass gets, what the commit and the report say, and what the other two docs add."""
+    assert rule in _normalise((LITE / name).read_text(encoding="utf-8"))
 
 
 def test_the_question_is_judged_before_a_missing_list_skips_the_tier() -> None:

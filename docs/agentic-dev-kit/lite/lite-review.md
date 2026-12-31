@@ -251,7 +251,7 @@ included, and record the verdict as `not independent`. Never call that a fresh-c
    other open finding to the operator, who chooses between fixed, accepted and routed.
 
 A repository's own `### review` section in `AGENTS.md` may ask for more than this tier does,
-such as more passes, a full read each time or a go-ahead for every change, never for less.
+such as more passes, a full read each time or a go-ahead at fresh too, never for less.
 Steps 1 to 3 then repeat, and step 4 waits for the last pass it asks for. Where it asks for
 less, the tier applies, and the operator is told so. Read it as committed, as the config is
 above, and through a link to the file it names. When that read finds no `AGENTS.md`, there
@@ -260,19 +260,20 @@ is no such section; if it fails otherwise, stop and tell the operator.
 ### Ask the operator
 
 Stage every fix, also one they choose later, and check that
-`git -C <repository root> status --short -uall` lists none of it as unstaged or untracked. Ask before the commit when any of these holds, by the
-severity the reviewer gave, also where you disagree:
+`git -C <repository root> status --short -uall` lists none of it as unstaged or untracked. Ask
+before the commit when any of these holds, by the severity the reviewer gave, also where you
+disagree. No severity, or any but the three, counts as a high:
 
 - the level is strict, or the repository's own section asks for a go-ahead;
 - a pass had no isolated reviewer;
-- a pass reported a high, even one that is fixed now;
+- a pass reported a high, even one that is fixed now, or left the question unanswered;
 - a medium is not fixed, or no independent reviewer has read its fix.
 
 Show them every report, how each finding was settled, what is left for them to settle, each
-fix that no independent reviewer has read, and what they had you change since. Commit only on
-their explicit go-ahead, given in this session after they have seen it all. A verdict is not
-that decision, and neither is a later merge: a pull request's go-ahead still comes before the
-commit. When none of them holds, commit without asking.
+fix that no independent reviewer has read, what they had you change since, and that check.
+Commit only on their explicit go-ahead, given in this session after they have seen it all. A
+verdict is not that decision, and neither is a later merge: a pull request's go-ahead still
+comes before the commit. When none of them holds, commit without asking.
 
 ### Record the verdict on the commit
 
@@ -284,12 +285,12 @@ Risk-review: fresh-context adversarial — <clean | findings settled | not indep
 
 `clean` means that no pass reported a finding; `findings settled` that each one was fixed,
 routed or accepted; `not independent` that a pass had no isolated reviewer, and the body
-says which. When the operator was not asked, add `, no go-ahead asked`. The commit body lists
-each finding with how it was settled, and each fix that no independent reviewer has read. A
-pull request's description carries the same, with the verdicts. When the level was raised or
-lowered, the body says by whom and why, in the operator's words when they did. A change
-lowered to basic has no trailer. The trailer is the session's own statement, which nothing
-checks.
+says which. When the operator was not asked, add `, no go-ahead asked`. The commit body
+lists each finding with how it was settled, and each fix that no independent reviewer has
+read. A pull request's description carries the same, with the verdicts. When the level was
+raised or lowered, the body says by whom and why, in the operator's words when they did. A
+change lowered to basic has no trailer. The trailer is the session's statement; nothing
+checks it.
 
 ## Report
 

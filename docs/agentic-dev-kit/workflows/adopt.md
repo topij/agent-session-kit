@@ -725,10 +725,10 @@ one word.
 ### L1 — Inspect (read-only)
 
 First run Step 0's **kit block**, from the checkout the install is committed in, with
-`KIT_REF` set to the commit sha or tag you are installing (it installs the remote's
-default branch for a fresh clone when you explicitly set `KIT_REF=''`). Write down the path
-its `KIT=<path> at <sha>` line prints: that is `<kit>`. Write
-down the sha its `kit commit:` line prints too, for the install's pull request. Write down what
+`KIT_REF` set to the commit sha or tag you are installing (it installs the remote's default
+branch for a fresh clone when you explicitly set `KIT_REF=''`). Write down the path its
+`KIT=<path> at <sha>` line prints: that is `<kit>`. Write down the sha its `kit commit:`
+line prints too, for the install's pull request. Write down what
 `git rev-parse --show-toplevel` prints in that checkout: that is `<root>`. Then:
 
 - **A plan already kept?** A `docs/plan.md`, a roadmap, or a plan file another tool
@@ -746,10 +746,10 @@ down the sha its `kit commit:` line prints too, for the install's pull request. 
   backlog, an issue tracker. That sentence becomes `friction.down_route`; without one,
   the lite `wrap-up` asks each time.
 - **Paths whose changes need more than a same-context review?** Access control,
-  firewall or tunnel config, deploy scripts and their runbooks. Ask the operator; the
-  answer becomes `review.safety_critical_paths` and turns on the risk tier in
-  `lite-review.md`. No answer leaves it out. With such paths, ask what a change to them must
-  never break, and whether a reviewer may read a live system: that is `review.question`.
+  firewall or tunnel config, deploy scripts, code that saves data. Ask the operator. Where a
+  revert does not undo the harm, the answer goes in `review.safety_critical_paths`, else in
+  `review.fresh_paths` (`lite-review.md`, *Risk tier*). No answer leaves both out. With any, ask
+  what a change must never break, and if a reviewer may read a live system: `review.question`.
 - **Does a branch take changes only through pull requests?** Ask the operator; Git
   does not record it. The branch becomes `vcs.protected_branch`, and the lite `wrap-up`
   then commits on a session branch and opens the pull request. Without the key in any
@@ -853,11 +853,10 @@ done
 A `kept:` or `collision:` line for a binding L2 marked **replace** means some of it is
 still there: ask the operator to remove the rest, then run the block again. Resolve a
 target the block skipped for a symlinked directory with the operator. Then write
-`<root>/config/dev-model.yaml` if it is absent. One that exists is kept: change a key in
-it only with the operator, never by writing the file again, which would drop a key
-such as `review.safety_critical_paths`.
-`kit.version` is `kit_version` in the kit clone's `kit-manifest.json`; leave out each
-optional key L1 did not settle:
+`<root>/config/dev-model.yaml` if it is absent. One that exists is kept: change a key in it
+only with the operator, never by writing the file again, which would drop a key such as
+`review.safety_critical_paths`. `kit.version` is `kit_version` in the kit clone's
+`kit-manifest.json`; leave out each optional key L1 did not settle:
 
 ```yaml
 profile: lite
@@ -871,6 +870,7 @@ friction:
 review:
   safety_critical_paths:   # optional; patterns as lite-review.md's *Risk tier* matches them
     - "<path or pattern>"
+  fresh_paths: ["<path or pattern>"]   # optional; the same patterns
   question: "<what every review of those paths must answer>"   # optional; keep the double quotes
 vcs:
   protected_branch: <branch>   # optional; the branch that takes changes only through pull requests

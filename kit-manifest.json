@@ -20,7 +20,7 @@
   "files": {
     "config/kit-doc-budgets.yaml": {
       "role": "repo-only",
-      "sha256": "2a38d6b9424f3c79c13e1427ff30b20231efd7d1727068107349a2eb42fcc7e4"
+      "sha256": "196d758f69ba21941816c4ed5c808fcb8b460d03cada6933d3573960c5931f17"
     },
     "docs/agentic-dev-kit/adopting-into-a-linted-repo.md": {
       "role": "doctrine",
@@ -36,7 +36,7 @@
     },
     "docs/agentic-dev-kit/lite/adapters/claude/review/SKILL.md": {
       "role": "lite",
-      "sha256": "7c733a7010e008a65aa4abde71f0b3bc06d5058d60da1293445532dbe004f474"
+      "sha256": "daac48dd0d0021514761f7472ab9fecba6dd311174cb3bd7ac376eaa693b88cb"
     },
     "docs/agentic-dev-kit/lite/adapters/claude/session-start/SKILL.md": {
       "role": "lite",
@@ -48,7 +48,7 @@
     },
     "docs/agentic-dev-kit/lite/adapters/codex/review/SKILL.md": {
       "role": "lite",
-      "sha256": "bc7e3435c925c584fcf97753cb4b6f88fcca46fc64193c6d0e667d1283c534aa"
+      "sha256": "c3011c07ddc41e21e7da6b9fcfc370299ffe6b2ef6e246251c6b0dcef089ba7b"
     },
     "docs/agentic-dev-kit/lite/adapters/codex/session-start/SKILL.md": {
       "role": "lite",
@@ -60,15 +60,15 @@
     },
     "docs/agentic-dev-kit/lite/lite-review.md": {
       "role": "lite",
-      "sha256": "11d7dd5a6d0bde91e7be98cf26a7d2056bcb13c6c8544dd76c87b873f272cbab"
+      "sha256": "b87cf190ee5395a7e1e35ea3fd20c617d0cd2a2a1e9a46316201d5123102b769"
     },
     "docs/agentic-dev-kit/lite/lite-session-start.md": {
       "role": "lite",
-      "sha256": "264f62caa48b478e7a3fc5b94cdb52efaccf2c9ad099ff0cd734a740c8000bec"
+      "sha256": "024863658d30e27db0c0005e6ee22eb2daf44fbd5ad410e46b07c82a4c5006cc"
     },
     "docs/agentic-dev-kit/lite/lite-wrap-up.md": {
       "role": "lite",
-      "sha256": "08746d5e1aced840995540d9efff8394dc74a4e27f1978e9113633399268cba8"
+      "sha256": "ecdc8890afb4fe04314390951396291f6a2159a2efc70521bebfe4d996c8aab9"
     },
     "docs/agentic-dev-kit/live-validation-evidence.md": {
       "role": "repo-only",
@@ -108,7 +108,7 @@
     },
     "docs/agentic-dev-kit/workflows/adopt.md": {
       "role": "workflow",
-      "sha256": "f293f5b2f9574332ce46cc10ae82b6142a2e79273e55c6554482283ccd83cd02"
+      "sha256": "db57fca3105f04edc7ade0f515264616a868df7ddc8734dc54a6dcbcff1e111e"
     },
     "docs/agentic-dev-kit/workflows/parallel-headless.md": {
       "role": "workflow",
@@ -887,7 +887,7 @@
     },
     "scripts/tests/test_lite_profile_docs.py": {
       "role": "repo-only",
-      "sha256": "539ceb172af630ee433fa603baa654fce9285ba15defe536b285969a943d4f9e"
+      "sha256": "a335ebb69e64bd43f1895299b3d434d57aa4f0fc37557706d697dc70acbadff6"
     },
     "scripts/tests/test_live_validation_bundle.py": {
       "role": "repo-only",

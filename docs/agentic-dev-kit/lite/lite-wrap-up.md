@@ -20,9 +20,9 @@ so and make no record edit.
 
 Read `config/dev-model.yaml` directly, as the lite `session-start` does: `<handoff>`
 is `paths.handoff`, `<friction-log>` is `paths.friction_log`, `<down-route>` is
-`friction.down_route` when set, and `<declared-paths>` is the list the risk tier in
-[`lite-review.md`](lite-review.md) reads: `review.safety_critical_paths` as committed,
-by that section's rules, never the working tree's copy. `<protected-branch>` is
+`friction.down_route` when set, and `<declared-paths>` is the two lists the risk tier in
+[`lite-review.md`](lite-review.md) reads, `review.safety_critical_paths` and
+`review.fresh_paths`, as committed, never the working tree's copy. `<protected-branch>` is
 `vcs.protected_branch` when set: the branch that takes changes only through pull
 requests. **An absent key is a declaration, not an unknown:** the repository takes
 direct commits, and the commit goes to the branch checked out without asking. A
@@ -68,7 +68,7 @@ Each of these is a hard stop before any edit; say which to the operator:
 - a key outside the lite config schema at any level, a key given twice at one level,
   or a section of the wrong shape, in any copy. The schema is `profile`, `kit.version`,
   `paths.handoff`, `paths.friction_log`, `friction.down_route`,
-  `review.safety_critical_paths`, `review.question`,
+  `review.safety_critical_paths`, `review.fresh_paths`, `review.question`,
   `vcs.protected_branch` and `backlog.path`. `paths` is a mapping; each of `kit`,
   `friction`, `review` and `vcs` is a mapping or null (a bare `vcs:` left after
   removing its optional line), and any other value, such as `vcs: main` or `review:
@@ -319,10 +319,10 @@ current directory.
    [`lite-review.md`](lite-review.md), over what the step above staged (`git diff --cached`),
    the record edits included. Settle each finding as it says, routing as above, before going on.
    A fix, and the friction-log or down-route edit a routed finding writes, is staged by
-   name, and the review re-reads it. When `<declared-paths>` is configured, run the
-   review's *Risk tier* check over the staged change. When it prints a path, a
-   declared path or the config itself, the tier applies as well: a fresh-context
-   review of the staged change, and the operator's go-ahead before the commit.
+   name, and the review re-reads it. Then follow the review's *Risk tier* section over
+   the staged change. It says which level the change is, whether a fresh-context
+   reviewer reads it, and whether the operator gives a go-ahead before the commit. A
+   level the operator asked for counts too, also without `<declared-paths>`.
 
 1. **Commit**, on the branch checked out — unless it is `<protected-branch>`, which
    takes no direct commit. The session may have staged a config change since the

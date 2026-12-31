@@ -20,7 +20,7 @@
 # purpose, in the pull request that needs it, and say why there.
 doc_budgets:
   - path: docs/agentic-dev-kit/lite/lite-review.md
-    budget: 269
+    budget: 302
     remedy: "move incident history and editor notes into a -evidence.md companion, or shorten the text; raise the budget only on purpose, in the pull request that needs it"
   - path: docs/agentic-dev-kit/lite/lite-session-start.md
     budget: 386

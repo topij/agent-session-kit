@@ -437,7 +437,7 @@ def _review_commands() -> tuple[str, str, str]:
     assert len(diffs) == 2, diffs
     first, second = diffs
     assert "<that id>" not in first and second.count("<that id>") == 1, diffs
-    (save,) = re.findall(r"`(git write-tree)`", text)
+    (save,) = re.findall(r"`(git -C <repository root> write-tree)`", text)
     return first, save, second
 
 
@@ -459,13 +459,11 @@ def test_second_review_pass_reads_only_the_fixes(tmp_path: Path) -> None:
     reviewed = run(first)
     assert "+reviewed line" in reviewed and "+moved line" in reviewed
 
-    saved = _run("sh", save, repo, env)
-    assert saved.returncode == 0, saved.stderr
-    that_id = saved.stdout.strip()
+    that_id = run(save).strip()
     assert run(second, that_id) == "", "nothing is fixed yet"
 
     (repo / "docs/other.md").write_text("fixed line\n", encoding="utf-8")
-    # Why the doc has the session run this first: a fix that is not staged is not shown.
+    # A fix that is not staged is not shown.
     assert run(second, that_id) == ""
     _git(repo, env, "add", "docs/other.md")
     _git(repo, env, "mv", "deploy/new.conf", "docs/new.conf")

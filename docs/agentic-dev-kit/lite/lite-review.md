@@ -104,9 +104,7 @@ judge itself. The way out is outside the lite workflows, which stop in this stat
 the operator has read the config and said to go ahead, commit `config/dev-model.yaml` on
 its own with a plain `git commit`, on a new branch with a pull request for it unless the
 operator says the branch checked out takes direct commits. That commit sets the list, so
-no list judges it; the operator's reading is its review. A repository installed by
-`adopt.md`'s *Lite profile* starts with the config committed: its L6 step commits the
-config with the rest of the install.
+no list judges it; the operator's reading is its review.
 
 Strip the whitespace around each entry, then:
 
@@ -158,8 +156,8 @@ session's conversation. Hand it the prompt below with its placeholders filled, a
 nothing else: no summary of the change, no account of what is risky, no findings
 from the same-context review, because a fresh context exists to keep those out.
 
-Right before you launch it, run `git write-tree` and write down the id it prints: the
-state this reviewer reads.
+Right before you launch it, run `git -C <repository root> write-tree` and write down the
+id it prints: the state this reviewer reads.
 
 Fill `<stance>` with this line, word for word, which is the stance of the full
 profile's adversarial reviewer:
@@ -215,30 +213,32 @@ prompt's questions yourself in this session, and record the verdict as
 ### Two passes, then ask the operator
 
 1. Settle each finding as *Settle every finding* says, and stage the fixes by name.
-2. If nothing was fixed, go to step 4. Otherwise run
+2. If nothing was fixed, not by a route either, go to step 4. Otherwise run
    `git -C <repository root> diff --cached --no-renames <that id>` yourself, and stage any
-   fix missing from what it prints. One that is staged and still missing means a wrong id.
+   fix it leaves out. If it still leaves one out, or fails, the id is wrong.
 3. One **new** reviewer gets the same prompt with that command in place of its first one,
    so it reads only the fixes, with the files they touch in full. After a wrong id it gets
    the prompt unchanged, and reads the whole staged change again.
 4. Then stop: there is no third pass. A guard that was added only to answer a finding and
    draws one itself is dropped, not repaired, whatever the severity; the finding it
-   answered is then open again. Fix a low finding that is still open as its reviewer
-   suggested, or route it. Leave every other open finding as it is: the operator chooses
-   between fixed, accepted and routed.
+   answered is then open again, to settle without that guard. Fix a low finding that is
+   still open as its reviewer suggested, or route it. Leave every other open finding as it
+   is: the operator chooses between fixed, accepted and routed.
 
 A repository's own `### review` section in `AGENTS.md` may ask for more than these four
 steps, such as more passes or a full read each time, never for less. Steps 1 to 3 then
 repeat, and step 4 waits for the last pass it asks for. Where it asks for less, these
-steps apply, and the operator is told so. Read it as committed, by the config's two reads
-above for `AGENTS.md`; if the file is there and cannot be read, stop and tell the operator.
+steps apply, and the operator is told so. Read it as committed, as the config is above,
+and through a link to the file it names. Without a committed `AGENTS.md` there is no such
+section; if the read fails otherwise, stop and tell the operator.
 
 Then show the operator every report, how each finding was settled, what is left for them
-to settle, and each fix that no independent reviewer has read. Commit only on their
-explicit go-ahead, given in this session after they have seen it. A verdict is not that
-decision, and a later merge is not one either: where this repository takes changes
-through pull requests, the go-ahead still comes before the commit, and the pull
-request's description carries the findings, how each was settled, and the verdict lines.
+to settle, and each fix that no independent reviewer has read. Stage every change made in
+step 4 or by their choice, check that `git diff` shows none of it, and show them that too.
+Commit only on their explicit go-ahead, given in this session after they have seen it all.
+A verdict is not that decision, and a later merge is not one either: where changes go
+through pull requests, the go-ahead still comes before the commit, and the description
+carries the findings, how each was settled, and the verdict lines.
 
 ### Record the verdict on the commit
 

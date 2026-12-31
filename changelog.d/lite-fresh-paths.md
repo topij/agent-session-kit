@@ -2,14 +2,16 @@
 
 ADDED (config key): `review.fresh_paths`, read only by the lite profile. It is an optional
 list with the same patterns as `review.safety_critical_paths`. A change to one of these
-paths gets the same independent review, but not always your go-ahead. It is for faults that
-a revert undoes but nobody might notice. `review.safety_critical_paths` keeps its meaning
-and is now called strict: you always give the go-ahead. A path in both lists is strict. A
-value that isn't a list of usable strings stops the lite `review` and `wrap-up`.
+paths gets the same independent review, but not always your go-ahead. It is for faults
+that could go unnoticed. A change to one of `review.safety_critical_paths` is now called
+strict, and you still give the go-ahead, unless you lower the level of that change. A path
+in both lists is strict. A value that isn't a list of usable strings stops the lite
+`review` and `wrap-up`.
 
 CHANGED (gate semantics): a fresh change is committed without asking, unless a pass had no
-isolated reviewer, a pass reported a high or left `review.question` unanswered, a medium
-is not both fixed and read by a reviewer, or your own `### review` section asks for a
+isolated reviewer, a pass reported a high, the reviewers did not end up saying that the
+promise in `review.question` holds, a medium is not both fixed and read by a reviewer,
+something is staged that no reviewer read, or your own `### review` section asks for a
 go-ahead. `review.question` is now used for a fresh change too, and for one whose level
 was raised without a list. A reviewer that ends without a verdict now counts as none, at
 both levels. When either list has an entry, a change to the config or to the `### review`
@@ -32,5 +34,5 @@ review:
   safety_critical_paths:
     - scripts/deploy.sh
   fresh_paths:
-    - "src/store/*"
+    - "src/reports/*"
 ```

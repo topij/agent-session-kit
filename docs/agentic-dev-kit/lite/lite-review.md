@@ -101,10 +101,10 @@ a change cannot shorten a list or reword the question it is judged by:
 unreadable, not absent, and that is a stop. Otherwise strip the whitespace around the
 question and each entry of the two lists:
 
-- `review.safety_critical_paths`: a change to one is **strict**. For what a revert does not
-  undo, such as data, access, or what runs on a live system.
-- `review.fresh_paths`: a change to one is **fresh**. For what a revert does undo, but where
-  a fault could go unnoticed, such as code that saves data.
+- `review.safety_critical_paths`: a change to one is **strict**. For what must not go wrong
+  once, such as deleting or moving data, access, or what runs on a live system.
+- `review.fresh_paths`: a change to one is **fresh**. For where a fault could go unnoticed,
+  such as code that saves data. If one bad save is too many, make that code strict.
 - `review.question`: what the repository asks the reviewer, which is the promise a change
   must not break, and any live system the reviewer may read. Absent or null, it is `none`.
   Any other value than a string with text in it is a stop, with a list or without one.
@@ -144,9 +144,10 @@ letter (`Ärzte/*`) in the case the paths use.
 **A path printed for the strict list makes the change strict; otherwise one printed for the
 fresh list makes it fresh; otherwise it is basic,** and the report says `not touched`. A
 failed command is a stop, not a pass. A change to the `### review` section of the
-repository's `AGENTS.md` is strict too, though no command prints it: it decides how later
-changes are reviewed. Run both commands again after every fix you stage: a fix can raise the
-level, never lower it. A basic change needs nothing more from this tier: skip to *Report*.
+repository's `AGENTS.md`, or of the file it links to, is strict too, though no command
+prints it: it decides how later changes are reviewed. Run both commands again after anything
+more is staged: that can raise the level, never lower it. A basic change needs nothing more
+from this tier: skip to *Report*.
 
 You or the operator may raise the level of one change, also without a list. **Only the
 operator lowers it:** for one change, in this session, in words about the review itself, such
@@ -188,7 +189,7 @@ Read each file it touches in full: as staged with
 `git -C <repository root> show :<path>`, and as it was before with
 `git -C <repository root> show HEAD:<path>`. A file the change adds has no
 earlier version, and one it deletes has no staged version. The repository
-declares that a change to these touched paths needs an independent review: <paths>.
+declares paths that need an independent review. The ones touched here: <paths>.
 
 Your stance: <stance>.
 
@@ -266,8 +267,11 @@ disagree. No severity, or any but the three, counts as a high:
 
 - the level is strict, or the repository's own section asks for a go-ahead;
 - a pass had no isolated reviewer;
-- a pass reported a high, even one that is fixed now, or left the question unanswered;
-- a medium is not fixed, or no independent reviewer has read its fix.
+- a pass reported a high, even one that is fixed now;
+- a pass left a configured `review.question` unanswered, found its promise broken or could
+  not tell, and no later pass says that it holds now;
+- a medium is not fixed, or no independent reviewer has read its fix;
+- something is staged that no pass has read, other than the fix of a low or a routed line.
 
 Show them every report, how each finding was settled, what is left for them to settle, each
 fix that no independent reviewer has read, what they had you change since, and that check.

@@ -20,7 +20,7 @@
   "files": {
     "config/kit-doc-budgets.yaml": {
       "role": "repo-only",
-      "sha256": "66cabd2a5f8285405acf66fdcbfb16dccbee52de75c8c9114ca839dd9c45402e"
+      "sha256": "89bb7304d72dadfa1950e886d11853b6289ed3bf735c84ecdfa34a35ca9b4d8c"
     },
     "docs/agentic-dev-kit/adopting-into-a-linted-repo.md": {
       "role": "doctrine",
@@ -60,7 +60,7 @@
     },
     "docs/agentic-dev-kit/lite/lite-review.md": {
       "role": "lite",
-      "sha256": "48c0bafaa2b740af8371b539bb8c056ba0bab1bd4f12e46e21fa7eab2cecf483"
+      "sha256": "1b244e0c726d04ee92275f82ae30ecef41ce0c1c380d98f1766a6eda04ca5701"
     },
     "docs/agentic-dev-kit/lite/lite-session-start.md": {
       "role": "lite",
@@ -108,7 +108,7 @@
     },
     "docs/agentic-dev-kit/workflows/adopt.md": {
       "role": "workflow",
-      "sha256": "db57fca3105f04edc7ade0f515264616a868df7ddc8734dc54a6dcbcff1e111e"
+      "sha256": "2a359dba7a70dc9f089022955326242d1357308e40b5f39f8746823d45037891"
     },
     "docs/agentic-dev-kit/workflows/parallel-headless.md": {
       "role": "workflow",
@@ -887,7 +887,7 @@
     },
     "scripts/tests/test_lite_profile_docs.py": {
       "role": "repo-only",
-      "sha256": "6594eeb8061d57174b7aed89196e5223df00f0fe4e49c7f3fdd2b671b6a52724"
+      "sha256": "276324f127efbedbcfd6d39162e88a0c12281c5ff8e04052fbad2c1ebdf3b6d3"
     },
     "scripts/tests/test_live_validation_bundle.py": {
       "role": "repo-only",

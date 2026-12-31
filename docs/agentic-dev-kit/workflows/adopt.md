@@ -746,8 +746,8 @@ line prints too, for the install's pull request. Write down what
   backlog, an issue tracker. That sentence becomes `friction.down_route`; without one,
   the lite `wrap-up` asks each time.
 - **Paths whose changes need more than a same-context review?** Access control,
-  firewall or tunnel config, deploy scripts, code that saves data. Ask the operator. Where a
-  revert does not undo the harm, the answer goes in `review.safety_critical_paths`, else in
+  firewall or tunnel config, deploy scripts, code that saves data. Ask the operator. Where one
+  fault is too many, the answer goes in `review.safety_critical_paths`, else in
   `review.fresh_paths` (`lite-review.md`, *Risk tier*). No answer leaves both out. With any, ask
   what a change must never break, and if a reviewer may read a live system: `review.question`.
 - **Does a branch take changes only through pull requests?** Ask the operator; Git

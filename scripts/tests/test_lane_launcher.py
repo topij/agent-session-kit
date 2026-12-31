@@ -4373,12 +4373,18 @@ def test_scoped_pr_commands_against_disposable_lane(tmp_path: Path) -> None:
                GH_HOST="other.invalid", ROWS=json.dumps([row]), CALLS=str(call_log))
     hook = profile["hooks"]["PreToolUse"][0]["hooks"][1]["command"]
 
-    def run(command, *, ok=True, cwd=lane, **options):
+    def run(command, *, ok=True, refused=None, cwd=lane, **options):
         event = {"hook_event_name": "PreToolUse", "tool_name": "Bash", "cwd": str(cwd),
                  "tool_input": {"command": command, **options}}
         decision = subprocess.run(["/bin/sh", "-c", hook], cwd=cwd, env=env, text=True,
                                   input=json.dumps(event), capture_output=True, check=True)
         output = json.loads(decision.stdout).get("hookSpecificOutput")
+        if refused is not None:
+            # The hook's own refusal, for this reason. `ok=False` also accepts a
+            # command that the hook allowed and that then failed.
+            assert output is not None and output["permissionDecision"] == "deny", (command, output)
+            assert refused in output["permissionDecisionReason"], (command, output)
+            return
         if output is None or output["permissionDecision"] == "deny":
             assert not ok
             return
@@ -4413,10 +4419,34 @@ def test_scoped_pr_commands_against_disposable_lane(tmp_path: Path) -> None:
     before = len(calls())
     for command in ("gh pr checks 13", "gh pr ready 13", "gh pr view https://github.com/o/r/pull/12",
                     "uv run scripts/pr_watch.py 13 --assert-ready", "gh pr view -R o/r",
-                    "gh pr create --body-file x --head peer", "gh pr create --repo o/r",
-                    "gh repo view o/r", "gh run view 42", "gh pr merge 12"):
+                    "gh pr create --repo o/r", "gh repo view o/r", "gh run view 42",
+                    "gh pr merge 12"):
         run(command, ok=False)
+    # The body file exists, so the issued head and base are the only thing refused.
+    for other in ("--head peer", "--base peer"):
+        run(f"gh pr create --body-file 'body file.md' {other}", refused="issued base and head")
     assert all(call[0][:2] == ["pr", "list"] for call in calls()[before:])
+    # The hook hands git and gh the words as text, so an expansion would land unexpanded.
+    # After the split a single-quoted `$` looks the same, and it is refused as well.
+    for expansion in ("$(cat 'body file.md')", "$(date)", "$TITLE", "${TITLE}", "`date`"):
+        for value in (f'"{expansion}"', f'"Fix {expansion} now"', shlex.quote(expansion)):
+            run(f"git commit -m {value}", refused="git commit -F <file>")
+            run(f"gh pr create --title {value} --body-file 'body file.md'", refused="plain title")
+    (lane / "file").write_text("changed")
+    _git(lane, "add", "file")
+    run("git commit -m 'Plain message'")
+    assert _git(lane, "log", "-1", "--format=%B").strip() == "Plain message"
+    # A file is passed as it is, so it may hold the same characters.
+    literal = "Costs $5, not `date` or $(date) or $TITLE"
+    (lane / "literal.md").write_text(literal + "\n")
+    (lane / "file").write_text("changed again")
+    _git(lane, "add", "file")
+    run("git commit -F literal.md")
+    assert _git(lane, "log", "-1", "--format=%B").strip() == literal
+    run("gh pr create --title 'Plain title' --body-file literal.md")
+    assert calls()[-1][0][-2:] == ["--title", "Plain title"]
+    assert calls()[-1][1] == literal + "\n"
+    before = len(calls())
     outside = tmp_path / "outside"
     outside.write_text("outside")
     (lane / "link").symlink_to(outside)

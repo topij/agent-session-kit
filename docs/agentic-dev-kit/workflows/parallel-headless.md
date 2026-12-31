@@ -221,6 +221,7 @@ Use `gh pr create --title <title> --body-file <path>` with optional `--draft`.
 The launcher supplies the repository, head branch and base. The hook opens the body
 or `git commit -F` message beneath the worktree and passes the open file as stdin.
 Use regular files with a single link and directories without symlinks.
+A `$` or backtick in a commit `-m` or a `--title` is refused: use `-F` or a plain title.
 `gh pr view`, `gh pr checks` and `gh pr ready` take the lane PR number or issued
 branch, or infer the lane PR when called without a selector. View and checks accept
 `--json <fields>`. `gh pr list` prints the matching open PR number. `gh repo view`

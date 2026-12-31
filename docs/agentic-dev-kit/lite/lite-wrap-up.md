@@ -47,10 +47,9 @@ operator, and treat it as set.
 Each of these is a hard stop before any edit; say which to the operator:
 
 - a missing config file, a missing `paths` key, or an unreadable document;
-- a `<declared-paths>` the risk tier cannot read, by its rules in `lite-review.md`,
-  including a committed config Git cannot show: it could not tell which changes it
-  covers, and guessing would skip the review it exists to require. That section names
-  the way out;
+- a `<declared-paths>` or a `review.question` the risk tier stops on, by its rules in
+  `lite-review.md`, including a committed config Git cannot show: guessing which changes
+  it covers would skip the review it exists to require. That section names the way out;
 - a `profile` other than `lite`, or none: this is not a lite repository, and this
   workflow does not apply to it;
 - a `vcs.protected_branch` key, in any copy, that is present but unusable: null or
@@ -67,8 +66,9 @@ Each of these is a hard stop before any edit; say which to the operator:
 - copies whose `vcs.protected_branch` name two different branches: the commit step
   could not tell which one the pull request targets;
 - a key outside the lite config schema at any level, a key given twice at one level,
-  or a section of the wrong shape, in any copy. The schema is `profile`, `kit.version`, `paths.handoff`,
-  `paths.friction_log`, `friction.down_route`, `review.safety_critical_paths`,
+  or a section of the wrong shape, in any copy. The schema is `profile`, `kit.version`,
+  `paths.handoff`, `paths.friction_log`, `friction.down_route`,
+  `review.safety_critical_paths`, `review.question`,
   `vcs.protected_branch` and `backlog.path`. `paths` is a mapping; each of `kit`,
   `friction`, `review` and `vcs` is a mapping or null (a bare `vcs:` left after
   removing its optional line), and any other value, such as `vcs: main` or `review:

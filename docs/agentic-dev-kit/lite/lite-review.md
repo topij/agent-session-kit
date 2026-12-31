@@ -117,7 +117,8 @@ pull request, unless they say the branch checked out takes direct commits.
 Then judge each list:
 
 - **absent, null, or empty:** it declares nothing. When both are, the tier is not
-  configured: say that, and skip to *Report*, unless the level is raised as below;
+  configured and every change is basic, also one to the config or to `### review`: say that,
+  and skip to *Report*, unless you or the operator raise the level of this change;
 - **a list of strings, none empty after stripping and none containing a single quote:**
   each is a path the repository declares for that level;
 - **anything else:** a stop. Guessing which paths it meant would skip the review.
@@ -145,7 +146,7 @@ fresh list makes it fresh; otherwise it is basic,** and the report says `not tou
 failed command is a stop, not a pass. A change to the `### review` section of the
 repository's `AGENTS.md` is strict too, though no command prints it: it decides how later
 changes are reviewed. Run both commands again after every fix you stage: a fix can raise the
-level, never lower it.
+level, never lower it. A basic change needs nothing more from this tier: skip to *Report*.
 
 You or the operator may raise the level of one change, also without a list. **Only the
 operator lowers it:** for one change, in this session, in words about the review itself, such
@@ -237,7 +238,7 @@ included, and record the verdict as `not independent`. Never call that a fresh-c
 ### Two passes, then stop
 
 1. Settle each finding as *Settle every finding* says, and stage the fixes by name.
-2. If nothing was fixed, not by a route either, go to step 4. Otherwise run
+2. If that staged nothing, neither a fix nor a line that a route wrote, go to step 4. Else run
    `git -C <repository root> diff --cached --no-renames <that id>` yourself, and stage any
    fix it leaves out. If it still leaves one out, or fails, the id is wrong.
 3. One **new** reviewer gets the same prompt, `<checks>` filled anew, with that command in

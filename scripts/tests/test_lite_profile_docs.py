@@ -600,6 +600,8 @@ def test_the_question_and_reviewer_rules_are_stated(name: str, rule: str) -> Non
         "`review.safety_critical_paths`: a change to one is **strict**.",
         "`review.fresh_paths`: a change to one is **fresh**.",
         "- **anything else:** a stop.",
+        "When both are, the tier is not configured and every change is basic, also one to the config or to `### review`:",
+        "unless you or the operator raise the level of this change;",
         "Then run this once for each list, an empty one too:",
         "The first argument is always there: a change to the config is strict.",
         "**A path printed for the strict list makes the change strict; otherwise one printed for the fresh list "

@@ -2,10 +2,11 @@
 
 CHANGED (gate semantics): the *Risk tier* of `lite-review.md` runs at most two
 fresh-context passes (#4). The second runs only when the first led to a fix, and reads
-only the fixes. After it, a low finding is fixed as its reviewer suggested or routed, and
-the operator decides about a high or a medium. A guard that was added only to answer a
-finding and draws one itself is dropped. The reviewer's prompt now asks for a suggested
-fix with each finding.
+only the fixes, against an id that `git write-tree` prints right before the first launch.
+After it, a low finding is fixed as its reviewer suggested or routed, and the operator
+decides about a high or a medium. A guard that was added only to answer a finding and
+draws one itself is dropped. The reviewer's prompt now asks for a suggested fix with each
+finding.
 
 CHANGED (report shape): a finding can be `accepted`, by the operator only, beside `fixed`
 and `routed`. The report's `Risk tier` line also gives the passes and the fixes no

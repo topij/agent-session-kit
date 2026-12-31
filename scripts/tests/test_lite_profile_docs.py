@@ -465,6 +465,8 @@ def test_second_review_pass_reads_only_the_fixes(tmp_path: Path) -> None:
     assert run(second, that_id) == "", "nothing is fixed yet"
 
     (repo / "docs/other.md").write_text("fixed line\n", encoding="utf-8")
+    # Why the doc has the session run this first: a fix that is not staged is not shown.
+    assert run(second, that_id) == ""
     _git(repo, env, "add", "docs/other.md")
     _git(repo, env, "mv", "deploy/new.conf", "docs/new.conf")
 

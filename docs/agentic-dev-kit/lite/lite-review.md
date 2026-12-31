@@ -42,12 +42,10 @@ When the lite `wrap-up` runs this review, the change is what it staged: read
 **Classify each untracked path before opening it.** A path that indicates protected
 content (private exports, customer or contact data, other personal data, generated
 reports, `.env`-shaped files) is not opened and is not part of the change: say you
-skipped it and why, and ask the operator if it genuinely belongs. Listing paths is safe;
-reading one is what exposes it.
+skipped it and why, and ask the operator if it genuinely belongs.
 
-Then read every changed hunk in full, and every other new file that belongs to the
-change. A hunk you skip because you "know what it says" is the hunk this step exists to
-read.
+Then read every changed hunk in full, even one you think you know, and every other new
+file that belongs to the change.
 
 ## 2 · Ask what it says
 
@@ -149,9 +147,6 @@ identical, so keep entries to plain names, `*` and `?`:
 - bracket classes (`[^a]`, `[[:alpha:]]`) and backslashes mean different things to
   Git and to `fnmatch`; do not use them.
 
-Git narrows the diff to these entries before it looks for renames, so a file moved out
-of a declared path is listed under its old name, and one moved in under its new name.
-
 A path printed means the tier applies to this change. Nothing printed means it does
 not, and the report says `not touched`. A failed command is a stop, not a pass.
 
@@ -162,6 +157,9 @@ Use the runtime's isolated-task mechanism: a subagent in Claude Code, a new
 session's conversation. Hand it the prompt below with its placeholders filled, and
 nothing else: no summary of the change, no account of what is risky, no findings
 from the same-context review, because a fresh context exists to keep those out.
+
+Right before you launch it, run `git write-tree` and write down the id it prints: the
+state this reviewer reads.
 
 Fill `<stance>` with this line, word for word, which is the stance of the full
 profile's adversarial reviewer:
@@ -216,22 +214,24 @@ prompt's questions yourself in this session, and record the verdict as
 
 ### Two passes, then ask the operator
 
-1. Before you fix anything, run `git write-tree` and write down the id it prints: the
-   state that was reviewed.
-2. Settle each finding as *Settle every finding* says, and stage the fixes by name.
-3. If anything was fixed, not only routed, one **new** reviewer gets the same prompt with
-   `git -C <repository root> diff --cached --no-renames <that id>` as its command, so it
-   reads only the fixes, with the files they touch in full.
+1. Settle each finding as *Settle every finding* says, and stage the fixes by name.
+2. If nothing was fixed, go to step 4. Otherwise run
+   `git -C <repository root> diff --cached --no-renames <that id>` yourself, and stage any
+   fix missing from what it prints. One that is staged and still missing means a wrong id.
+3. One **new** reviewer gets the same prompt with that command in place of its first one,
+   so it reads only the fixes, with the files they touch in full. After a wrong id it gets
+   the prompt unchanged, and reads the whole staged change again.
 4. Then stop: there is no third pass. A guard that was added only to answer a finding and
    draws one itself is dropped, not repaired, whatever the severity; the finding it
-   answered is then open again, for this step to settle. Fix a low finding of the second
-   pass as its reviewer suggested, or route it. Leave any other high or medium as it is:
-   the operator chooses between fixed, accepted and routed.
+   answered is then open again. Fix a low finding that is still open as its reviewer
+   suggested, or route it. Leave every other open finding as it is: the operator chooses
+   between fixed, accepted and routed.
 
-A repository's own `### review` section in `AGENTS.md`, read as committed, may ask for
-more than these four steps, such as more passes or a full read each time, never for less.
-Step 4 then waits for the last pass it asks for. Where it asks for less, these steps
-apply, and the operator is told so.
+A repository's own `### review` section in `AGENTS.md` may ask for more than these four
+steps, such as more passes or a full read each time, never for less. Steps 1 to 3 then
+repeat, and step 4 waits for the last pass it asks for. Where it asks for less, these
+steps apply, and the operator is told so. Read it as committed, by the config's two reads
+above for `AGENTS.md`; if the file is there and cannot be read, stop and tell the operator.
 
 Then show the operator every report, how each finding was settled, what is left for them
 to settle, and each fix that no independent reviewer has read. Commit only on their
@@ -257,13 +257,13 @@ checks; the operator's go-ahead above is the control.
 
 ## Report
 
-One line per finding with how it was settled, then the commands step 3 ran and their
-results, then the risk tier's result, then the stated limit:
+One line per finding with how it was settled, then the commands run under *Back every
+claim* and their results, then the risk tier's result, then the stated limit:
 
 ```text
 Review (lite, same context): <N findings: fixed / routed / accepted | no findings>
   • <finding> — <fixed | routed to <where> | accepted by the operator>
   Checked: <command> → <result>; …
-  Risk tier: <not configured | not touched | <passes>, <verdict>, fixes it has not read: <none | which>, operator go-ahead <given | pending>>
+  Risk tier: <not configured | not touched | <passes>, <verdict>, fixes no independent reviewer has read: <none | which>, operator go-ahead <given | pending>>
   Limit: same-context review; not independent.
 ```

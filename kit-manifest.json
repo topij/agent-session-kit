@@ -887,7 +887,7 @@
     },
     "scripts/tests/test_lite_profile_docs.py": {
       "role": "repo-only",
-      "sha256": "43e916288ee13347217aa7ef2a63c8eacc7b7276d6a7fe7af87cfdef6e934d4f"
+      "sha256": "539ceb172af630ee433fa603baa654fce9285ba15defe536b285969a943d4f9e"
     },
     "scripts/tests/test_live_validation_bundle.py": {
       "role": "repo-only",

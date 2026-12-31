@@ -317,7 +317,7 @@ current directory.
 
 1. **Review the staged change before committing it.** Run the lite review,
    [`lite-review.md`](lite-review.md), over what the step above staged (`git diff --cached`),
-   the record edits included. Fix each finding or route it as above before going on.
+   the record edits included. Settle each finding as it says, routing as above, before going on.
    A fix, and the friction-log or down-route edit a routed finding writes, is staged by
    name, and the review re-reads it. When `<declared-paths>` is configured, run the
    review's *Risk tier* check over the staged change. When it prints a path, a

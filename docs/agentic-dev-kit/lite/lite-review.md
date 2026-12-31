@@ -8,12 +8,11 @@ before its commit; run it on its own before any other commit.
 **It runs in the same context that wrote the change, and that is its limit.** The
 reviewer shares the author's reasoning, so it catches what the change *says* that is
 wrong more reliably than what the author *assumed*. Never report it as an independent
-review. The full profile's independent review is the kit's fallback review panel, a
-set of fresh-context reviewers; this is not that.
+review.
 
 **A repository can declare paths that need more.** When `review.safety_critical_paths`
 in `config/dev-model.yaml` lists them and the change touches one, the *Risk tier*
-below adds one fresh-context reviewer and the operator's go-ahead before the commit.
+below adds a fresh-context review and the operator's go-ahead before the commit.
 Everything else still gets this same-context review alone.
 
 ## 1 · Read the change as written, not as remembered
@@ -33,10 +32,9 @@ git diff "$base"
 git ls-files --others --exclude-standard -- ':/'
 ```
 
-`base` is `HEAD`, or the empty tree when the branch has no commit yet: `HEAD` does not
-resolve and the branch it names does not exist. If the block prints `stop:`, or a command after
-it fails, `HEAD` names a ref or commit that cannot be read: stop and tell the operator,
-since what the commands print then is not the change.
+`base` is `HEAD`, or the empty tree when the branch has no commit yet. If the block prints
+`stop:`, or a command after it fails, `HEAD` names a ref or commit that cannot be read:
+stop and tell the operator, since what the commands print then is not the change.
 
 When the lite `wrap-up` runs this review, the change is what it staged: read
 `git diff --cached` instead, since its staging step has already classified every path.
@@ -83,19 +81,15 @@ not a pass.
 Each finding is either
 
 - **fixed** before the commit — then re-read the hunk you changed, because a fix is a
-  new change; or
+  new change;
 - **routed**, by the lite `wrap-up`'s friction step: down `friction.down_route` when it
   is fully explained, otherwise parked in the friction inbox. An edit the route writes
   in this repository is part of the commit: stage it by name, and read it as you read
-  the change.
+  the change; or
+- **accepted** by the operator: it is true and it stays. Nobody else accepts one, and the
+  commit body says so.
 
-Never commit over a finding that is neither.
-
-## 5 · Optional: a second pass from the runtime's own reviewer
-
-When the runtime has a built-in reviewer — `/code-review` in Claude Code, `/review` in
-Codex — run it on the same change as well. It needs nothing from the kit. Its findings
-are settled the same way; its absence is not a gap in this review.
+Never commit over a finding that is none of these.
 
 ## Risk tier: a fresh-context review for declared paths
 
@@ -106,16 +100,15 @@ applies:
 - on a branch with a commit, `git show HEAD:config/dev-model.yaml`;
 - on a branch with no commit yet, the staged file, `git show :config/dev-model.yaml`.
 
-**If the read that applies fails, stop and tell the operator:** a config Git cannot
-show is unreadable, not absent, and reading the working tree instead would let the
-change judge itself. The way out is outside the lite workflows, which stop in this
-state: once the operator has read the config and said to go ahead, commit
-`config/dev-model.yaml` on its own with a plain `git commit`, on a new branch with a
-pull request for it unless the operator says the branch checked out takes direct
-commits. That commit sets the
-list, so no list judges it; the operator's reading is its review. A repository
-installed by `adopt.md`'s *Lite profile* starts with the config committed: its L6
-step commits the config with the rest of the install.
+**If the read that applies fails, stop and tell the operator:** a config Git cannot show
+is unreadable, not absent, and reading the working tree instead would let the change
+judge itself. The way out is outside the lite workflows, which stop in this state: once
+the operator has read the config and said to go ahead, commit `config/dev-model.yaml` on
+its own with a plain `git commit`, on a new branch with a pull request for it unless the
+operator says the branch checked out takes direct commits. That commit sets the list, so
+no list judges it; the operator's reading is its review. A repository installed by
+`adopt.md`'s *Lite profile* starts with the config committed: its L6 step commits the
+config with the rest of the install.
 
 Strip the whitespace around each entry, then:
 
@@ -142,13 +135,12 @@ git diff --cached --name-only -- ':(top)config/dev-model.yaml' ':(top,icase)<ent
 The first argument is always there: the config declares what the tier covers, so a
 change to it takes the tier whatever else it touches. Then write one
 `':(top,icase)<entry>'` argument per declared entry, in single quotes so the shell
-does not expand it. `top` matches each entry from the repository root
-whatever directory the shell is in; without it, Git matches from the current
-directory, and a run from a subdirectory prints nothing for a change it should catch.
-`icase` ignores case. Matching is the full profile's (`pr_watch.py` matches the same
-key with `fnmatch`): `*` matches across `/`, so `deploy/*` covers everything under
-`deploy/` and `*.sh` every shell script, and `docs/deploy.md` covers that one file. The
-two matchers are not identical, so keep entries to plain names, `*` and `?`:
+does not expand it. `top` matches each entry from the repository root; without it, a run
+from a subdirectory prints nothing for a change it should catch. `icase` ignores case.
+Matching is the full profile's (`pr_watch.py` matches the same key with `fnmatch`): `*`
+matches across `/`, so `deploy/*` covers everything under `deploy/` and `*.sh` every
+shell script, and `docs/deploy.md` covers that one file. The two matchers are not
+identical, so keep entries to plain names, `*` and `?`:
 
 - an entry naming a directory, such as `deploy`, also covers everything under it,
   which only adds review;
@@ -169,8 +161,7 @@ Use the runtime's isolated-task mechanism: a subagent in Claude Code, a new
 `codex exec` session started in the repository root in Codex. It must not see this
 session's conversation. Hand it the prompt below with its placeholders filled, and
 nothing else: no summary of the change, no account of what is risky, no findings
-from the same-context review. Telling it what to think is what a fresh context exists
-to keep out.
+from the same-context review, because a fresh context exists to keep those out.
 
 Fill `<stance>` with this line, word for word, which is the stance of the full
 profile's adversarial reviewer:
@@ -212,7 +203,8 @@ Rules:
 Report, in this order:
 1. What you reviewed: the commands you ran and the files you read.
 2. Findings, most severe first, numbered F1, F2 and on, each with a severity
-   (high, medium or low), the file and line, and your evidence.
+   (high, medium or low), the file and line, your evidence, and the fix you
+   suggest: for text, the exact new wording.
 3. What you checked and found clean, and how.
 4. A last line of exactly `Verdict: clean` if you have no finding, and otherwise
    `Verdict: findings`.
@@ -222,19 +214,31 @@ If the runtime cannot start an isolated reviewer, say so to the operator, answer
 prompt's questions yourself in this session, and record the verdict as
 `not independent`. Do not describe that pass as a fresh-context review.
 
-### Settle the findings, then ask the operator
+### Two passes, then ask the operator
 
-Settle each finding as *4 · Settle every finding* above does: fixed or routed. A fix
-is a new change, so stage it and run the tier again with a **new** reviewer over the
-new staged change, not the earlier one resumed. If a second pass still reports a high or medium finding that
-is neither fixed nor routed, stop fixing and hand the decision to the operator.
+1. Before you fix anything, run `git write-tree` and write down the id it prints: the
+   state that was reviewed.
+2. Settle each finding as *Settle every finding* says, and stage the fixes by name.
+3. If anything was fixed, not only routed, one **new** reviewer gets the same prompt with
+   `git -C <repository root> diff --cached --no-renames <that id>` as its command, so it
+   reads only the fixes, with the files they touch in full.
+4. Then stop: there is no third pass. A guard that was added only to answer a finding and
+   draws one itself is dropped, not repaired, whatever the severity; the finding it
+   answered is then open again, for this step to settle. Fix a low finding of the second
+   pass as its reviewer suggested, or route it. Leave any other high or medium as it is:
+   the operator chooses between fixed, accepted and routed.
 
-Then show the operator the reviewer's report and its verdict, and commit only on
-their explicit go-ahead, given in this session after they have seen it. The verdict
-informs that decision; it is not the decision, and a later merge is not one either:
-where this repository takes changes through pull requests, the go-ahead still comes
-before the commit, and the pull request's description carries the reviewer's findings,
-how each was settled, and its verdict line.
+A repository's own `### review` section in `AGENTS.md`, read as committed, may ask for
+more than these four steps, such as more passes or a full read each time, never for less.
+Step 4 then waits for the last pass it asks for. Where it asks for less, these steps
+apply, and the operator is told so.
+
+Then show the operator every report, how each finding was settled, what is left for them
+to settle, and each fix that no independent reviewer has read. Commit only on their
+explicit go-ahead, given in this session after they have seen it. A verdict is not that
+decision, and a later merge is not one either: where this repository takes changes
+through pull requests, the go-ahead still comes before the commit, and the pull
+request's description carries the findings, how each was settled, and the verdict lines.
 
 ### Record the verdict on the commit
 
@@ -244,12 +248,12 @@ The commit that holds the declared paths ends its message with a trailer:
 Risk-review: fresh-context adversarial — <clean | findings settled | not independent>
 ```
 
-`clean` means the last pass reported no finding; `findings settled` means each finding
-was fixed or routed, and the commit body lists each one with how it was settled;
-`not independent` means no isolated reviewer ran. `git commit --trailer
-"Risk-review: …"` adds it, or write it as the message's last paragraph. The trailer is
-the session's own statement, which nothing checks; the operator's go-ahead above is
-the control.
+`clean` means that no pass reported a finding; `findings settled` means each finding was
+fixed, routed or accepted, and the commit body lists each one with how it was settled,
+and each fix that no independent reviewer has read; `not independent` means no isolated
+reviewer ran. `git commit --trailer "Risk-review: …"` adds it, or write it as the
+message's last paragraph. The trailer is the session's own statement, which nothing
+checks; the operator's go-ahead above is the control.
 
 ## Report
 
@@ -257,13 +261,9 @@ One line per finding with how it was settled, then the commands step 3 ran and t
 results, then the risk tier's result, then the stated limit:
 
 ```text
-Review (lite, same context): <N findings: fixed / routed | no findings>
-  • <finding> — <fixed | routed to <where>>
+Review (lite, same context): <N findings: fixed / routed / accepted | no findings>
+  • <finding> — <fixed | routed to <where> | accepted by the operator>
   Checked: <command> → <result>; …
-  Risk tier: <not configured | not touched | <verdict>, operator go-ahead <given | pending>>
+  Risk tier: <not configured | not touched | <passes>, <verdict>, fixes it has not read: <none | which>, operator go-ahead <given | pending>>
   Limit: same-context review; not independent.
 ```
-
-The `Limit` line describes the same-context review. When the risk tier ran a
-fresh-context reviewer, the `Risk tier` line is where that independent pass is
-reported.

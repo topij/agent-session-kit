@@ -11,7 +11,8 @@ are pinned to `review.fallback_panel.lenses` in `config/dev-model.yaml` the same
 
 The second half runs the lite docs' shell blocks, taken from the docs as written,
 against fixture repositories: the `base` blocks on a readable and an unreadable
-`HEAD`, the wrap-up's commit-split check, and the risk tier's declared-path check.
+`HEAD`, the wrap-up's commit-split check, the risk tier's declared-path check, and the
+commands its two review passes read the change with.
 It also runs the lite session-start's *Backlog* block against fixture backlogs and
 configs: the declared form of the key, the plain-path rules, Markdown the block must
 read or skip, and the stories it reports, blocks and picks. Last, `adopt.md`'s lite
@@ -423,6 +424,59 @@ def test_risk_tier_check_lists_a_change_to_the_config_that_declares_the_list(
     result = _run("sh", _risk_tier_block("deploy/**", "docs/deploy.md"), repo / where, env)
     assert result.returncode == 0, result.stderr
     assert result.stdout.split() == ["config/dev-model.yaml"]
+
+
+REVIEW_DIFF = re.compile(r"git -C <repository root> diff --cached[^`\n]*")
+
+
+def _review_commands() -> tuple[str, str, str]:
+    """The risk tier's commands as written: the first pass's read, the saved state, the fixes."""
+    text = (LITE / "lite-review.md").read_text(encoding="utf-8")
+    diffs = REVIEW_DIFF.findall(text)
+    # Pinned, so a command dropped from the doc fails here instead of shrinking the test.
+    assert len(diffs) == 2, diffs
+    first, second = diffs
+    assert "<that id>" not in first and second.count("<that id>") == 1, diffs
+    (save,) = re.findall(r"`(git write-tree)`", text)
+    return first, save, second
+
+
+def test_second_review_pass_reads_only_the_fixes(tmp_path: Path) -> None:
+    """The second command prints the fixes and nothing else, a file a fix moves in full (#4)."""
+    first, save, second = _review_commands()
+    repo, env = _risk_fixture(tmp_path)
+
+    def run(command: str, that_id: str = "") -> str:
+        command = command.replace("<repository root>", f"'{repo}'").replace("<that id>", that_id)
+        # From another directory: the reviewer's shell need not start in the repository.
+        result = _run("sh", command, tmp_path, env)
+        assert result.returncode == 0, result.stderr
+        return result.stdout
+
+    (repo / "docs/deploy.md").write_text("reviewed line\n", encoding="utf-8")
+    (repo / "deploy/new.conf").write_text("moved line\n", encoding="utf-8")
+    _git(repo, env, "add", "docs/deploy.md", "deploy/new.conf")
+    reviewed = run(first)
+    assert "+reviewed line" in reviewed and "+moved line" in reviewed
+
+    saved = _run("sh", save, repo, env)
+    assert saved.returncode == 0, saved.stderr
+    that_id = saved.stdout.strip()
+    assert run(second, that_id) == "", "nothing is fixed yet"
+
+    (repo / "docs/other.md").write_text("fixed line\n", encoding="utf-8")
+    _git(repo, env, "add", "docs/other.md")
+    _git(repo, env, "mv", "deploy/new.conf", "docs/new.conf")
+
+    fixes = run(second, that_id)
+    assert "+fixed line" in fixes
+    assert "reviewed line" not in fixes
+    assert "-moved line" in fixes and "+moved line" in fixes
+    # The controls: the whole change still holds the reviewed hunk, and a diff that
+    # detects renames shows a moved file by its names alone.
+    assert "+reviewed line" in run(first)
+    renames = run(second.replace("--no-renames", "--find-renames"), that_id)
+    assert "rename to docs/new.conf" in renames and "moved line" not in renames
 
 
 # The lite session-start's *Backlog* block (#1399), run against a backlog in the

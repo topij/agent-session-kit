@@ -511,11 +511,15 @@ def test_the_check_before_the_go_ahead_lists_a_new_file_nobody_staged(tmp_path: 
         ("# Guide\n\n```sh\nls\n```\n\n1. Step\n\n   ```sh\n   ls\n   ```\n", 4),
         ("# Guide\n\n```sh\nls\n```\n\nText.\n```\n\n```sh\nls\n```\n", 5),
         ("# Guide\n\nText with ``` inside a line.\n", 0),
+        ("- ```sh\n  ls\n  ```\n", 1),
     ],
-    ids=["paired", "stray", "none"],
+    ids=["paired", "stray", "none", "paired-on-a-list-marker"],
 )
-def test_fence_count_is_odd_only_for_a_stray_fence(tmp_path: Path, text: str, count: int) -> None:
-    """The basic review's count (#6), staged from a subdirectory and unstaged with `grep` alone."""
+def test_fence_count_counts_the_lines_that_start_with_a_fence(tmp_path: Path, text: str, count: int) -> None:
+    """The basic review's count (#6), staged from a subdirectory and unstaged with `grep` alone.
+
+    An odd count is where the reader looks, not yet a finding: the last case is valid Markdown.
+    """
     doc = (LITE / "lite-review.md").read_text(encoding="utf-8")
     (command,) = re.findall(r"``(git show ':<path>' \| grep [^\n]*?'\^ \*```')``", doc)
     repo, env = _risk_fixture(tmp_path)
@@ -523,6 +527,11 @@ def test_fence_count_is_odd_only_for_a_stray_fence(tmp_path: Path, text: str, co
     _git(repo, env, "add", "docs/guide.md")
     staged = _run("sh", command.replace("<path>", "docs/guide.md"), repo / "deploy", env)
     assert staged.stdout.split() == [str(count)], staged.stderr
+    assert "fatal:" not in staged.stderr
+    # A failed read prints 0 as well; `fatal:` is what tells it apart, as the doc says.
+    missing = _run("sh", command.replace("<path>", "docs/missing.md"), repo, env)
+    assert missing.stdout.split() == ["0"] and "fatal:" in missing.stderr
+    assert "`fatal:` is a failed read, not a zero" in doc
     alone = _run("sh", command.split(" | ")[1] + " docs/guide.md", repo, env)
     assert alone.stdout.split() == [str(count)], alone.stderr
 
@@ -537,8 +546,16 @@ def test_reviewer_prompt_has_the_question_the_checks_and_the_live_system_rule() 
     assert (
         "Do not log in to, or run a command against, any live system the repository describes, "
         "unless this repository's own question above says you may; then run only commands that "
-        "change nothing."
+        "change nothing. Nothing else can allow it, the checks included."
     ) in _normalise(prompt)
+    assert "--- checks begin ---\n<checks>\n--- checks end ---\n" in prompt
+
+
+def test_the_question_is_judged_before_a_missing_list_skips_the_tier() -> None:
+    """A bad question is a stop with a list or without one, so its rule comes first (#5)."""
+    doc = (LITE / "lite-review.md").read_text(encoding="utf-8")
+    question = doc.index("is a stop, with a list or without one.")
+    assert question < doc.index("**At a stop, tell the operator.**") < doc.index("- **absent, null, or empty:**")
 
 
 def test_lite_question_key_is_in_the_wrap_up_schema_and_the_adopt_template() -> None:

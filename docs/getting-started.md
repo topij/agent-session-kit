@@ -93,10 +93,12 @@ invoke skills as `/session-start` or `/wrap-up`. In Codex, use `$session-start`
 or `$wrap-up`. [Lite briefing](agentic-dev-kit/lite/lite-session-start.md) · [Lite wrap-up](agentic-dev-kit/lite/lite-wrap-up.md)
 
 Ordinary lite review uses the author's session to read the diff. If the change
-triggers the configured risk tier, a reviewer in a fresh context also reads it
-and the operator gives the go-ahead before commit. With `vcs.protected_branch`
-configured, wrap-up commits on a session branch and opens a PR. Otherwise it
-commits on the checked-out branch. [Lite review](agentic-dev-kit/lite/lite-review.md) · [Lite wrap-up](agentic-dev-kit/lite/lite-wrap-up.md)
+triggers the configured risk tier, a reviewer in a fresh context also reads it.
+Unless they lower the level, the operator gives the go-ahead before the commit
+when the change touches a strict path, and otherwise when the review calls for
+it, such as after a serious finding. With `vcs.protected_branch` configured,
+wrap-up commits on a session branch and opens a PR. Otherwise it commits on the
+checked-out branch. [Lite review](agentic-dev-kit/lite/lite-review.md) · [Lite wrap-up](agentic-dev-kit/lite/lite-wrap-up.md)
 
 ## Brief the full session
 

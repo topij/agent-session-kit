@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Review a change before it is committed: a same-context correctness review, plus a fresh-context adversarial review when it touches a path the repository declares safety-critical. Use before a commit, or when asked to review the current change."
+description: "Review a change before it is committed: a same-context correctness review, plus a fresh-context adversarial review when it touches a path the repository declares for one or the operator asks. Use before a commit, or when asked to review the current change."
 ---
 
 Read `docs/agentic-dev-kit/lite/lite-review.md` completely and follow it.

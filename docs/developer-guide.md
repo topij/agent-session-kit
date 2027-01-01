@@ -37,9 +37,11 @@ read the plan, friction inbox and working tree. If configured, it also reads
 `backlog.path` and the sources the repository declares. [Lite session-start](agentic-dev-kit/lite/lite-session-start.md)
 
 Use `wrap-up` to stage the change, record unresolved work and run the same-context
-`review` before committing. When the repository declares safety-critical paths,
-a change to one of them or to the config itself also needs a fresh-context review
-and the operator's go-ahead before the commit. A repository that declares a
+`review` before committing. When the repository declares paths that need an
+independent review, a change to one of them or to the config itself also gets a
+fresh-context review. Unless they lower the level, the operator gives the
+go-ahead before the commit when the change touches a strict path, and otherwise
+when the review calls for it. A repository that declares a
 protected branch opens a PR and reports its checks; the operator merges. [Lite review](agentic-dev-kit/lite/lite-review.md) · [Lite wrap-up](agentic-dev-kit/lite/lite-wrap-up.md)
 
 ## Run a development session

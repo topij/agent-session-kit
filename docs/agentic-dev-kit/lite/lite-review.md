@@ -162,7 +162,7 @@ session's conversation. Hand it the prompt below with its placeholders filled, a
 nothing else: no summary of the change, no account of what is risky, no findings
 from the same-context review, because a fresh context exists to keep those out.
 
-- `<paths>`: the paths the two commands printed, `AGENTS.md` when its `### review` section
+- `<paths>`: the paths the two commands printed, the file whose `### review` section
   changed, or `none` when only you or the operator raised the level.
 - `<question>`: `review.question` as read above, word for word, or `none`. Nothing else, in
   a file or said in this session, lets a reviewer read a live system.
@@ -176,7 +176,7 @@ from the same-context review, because a fresh context exists to keep those out.
 assume the change is wrong and try to prove it — bypasses, fail-open paths, wedges, and whether the new guard actually guards
 <!-- lite:end adversarial-focus -->
 
-Right before the first pass, also one you make yourself, run
+Right before each pass, also one you make yourself, run
 `git -C <repository root> write-tree` and write down the id it prints: the state it reads.
 
 ```text
@@ -239,9 +239,10 @@ included, and record the verdict as `not independent`. Never call that a fresh-c
 ### Two passes, then stop
 
 1. Settle each finding as *Settle every finding* says, and stage the fixes by name.
-2. If that staged nothing, neither a fix nor a line that a route wrote, go to step 4. Else run
-   `git -C <repository root> diff --cached --no-renames <that id>` yourself, and stage any
-   fix it leaves out. If it still leaves one out, or fails, the id is wrong.
+2. If that staged nothing, neither a fix nor a line that a route wrote, go to step 4. Else
+   run `git -C <repository root> diff --cached --no-renames <that id>` yourself, with the
+   last id, and stage any fix it leaves out. If it still leaves one out, or fails, the id is
+   wrong.
 3. One **new** reviewer gets the same prompt, `<checks>` filled anew, with that command in
    place of its first one, so it reads only the fixes, with the files they touch in full.
    After a wrong id the first command stays, and it reads the whole staged change again.
@@ -269,9 +270,10 @@ disagree. No severity, or any but the three, counts as a high:
 - a pass had no isolated reviewer;
 - a pass reported a high, even one that is fixed now;
 - a pass left a configured `review.question` unanswered, found its promise broken or could
-  not tell, and no later pass says that it holds now;
+  not tell, also when a later pass, which read only the fixes, says that it holds;
 - a medium is not fixed, or no independent reviewer has read its fix;
-- something is staged that no pass has read, other than the fix of a low or a routed line.
+- something is staged since the last pass, by a diff against its id, other than the fix of
+  a low or a routed line.
 
 Show them every report, how each finding was settled, what is left for them to settle, each
 fix that no independent reviewer has read, what they had you change since, and that check.

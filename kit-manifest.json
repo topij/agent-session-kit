@@ -20,7 +20,7 @@
   "files": {
     "config/kit-doc-budgets.yaml": {
       "role": "repo-only",
-      "sha256": "89bb7304d72dadfa1950e886d11853b6289ed3bf735c84ecdfa34a35ca9b4d8c"
+      "sha256": "f833e7fca269630ad630471f69d429cc32aef9213ada033c8bb3c6e135033acc"
     },
     "docs/agentic-dev-kit/adopting-into-a-linted-repo.md": {
       "role": "doctrine",
@@ -60,7 +60,7 @@
     },
     "docs/agentic-dev-kit/lite/lite-review.md": {
       "role": "lite",
-      "sha256": "1b244e0c726d04ee92275f82ae30ecef41ce0c1c380d98f1766a6eda04ca5701"
+      "sha256": "7885ab10428ef8b49adc1c4ab7b9dbe883ac70eedd5181344f175a255c3049b3"
     },
     "docs/agentic-dev-kit/lite/lite-session-start.md": {
       "role": "lite",
@@ -887,7 +887,7 @@
     },
     "scripts/tests/test_lite_profile_docs.py": {
       "role": "repo-only",
-      "sha256": "276324f127efbedbcfd6d39162e88a0c12281c5ff8e04052fbad2c1ebdf3b6d3"
+      "sha256": "cf83de1090b3fefcf4da6cfdf0173ed9b44d2fadedc8785fd9bf9f2763db3100"
     },
     "scripts/tests/test_live_validation_bundle.py": {
       "role": "repo-only",

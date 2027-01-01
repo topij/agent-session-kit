@@ -636,9 +636,9 @@ def test_the_operator_is_asked_in_each_listed_case_and_strict_is_always_one() ->
         "a pass had no isolated reviewer;",
         "a pass reported a high, even one that is fixed now;",
         "a pass left a configured `review.question` unanswered, found its promise broken or could not tell, "
-        "and no later pass says that it holds now;",
+        "also when a later pass, which read only the fixes, says that it holds;",
         "a medium is not fixed, or no independent reviewer has read its fix;",
-        "something is staged that no pass has read, other than the fix of a low or a routed line.",
+        "something is staged since the last pass, by a diff against its id, other than the fix of a low or a routed line.",
     ]
     assert "Commit only on their explicit go-ahead, given in this session after they have seen it all." in _normalise(
         section
@@ -653,7 +653,11 @@ def test_the_operator_is_asked_in_each_listed_case_and_strict_is_always_one() ->
 @pytest.mark.parametrize(
     ("name", "rule"),
     [
-        ("lite-review.md", "or `none` when only you or the operator raised the level."),
+        ("lite-review.md", "the file whose `### review` section changed, or `none` when only you or the operator raised the level."),
+        ("lite-review.md", "Right before each pass, also one you make yourself, run `git -C <repository root> write-tree`"),
+        ("lite-review.md", "so it reads only the fixes, with the files they touch in full."),
+        ("lite-review.md", "what they had you change since, and that check."),
+        ("lite-wrap-up.md", "When the risk tier ran, commit once as well,"),
         ("lite-review.md", "there is no third pass, also when a fix raised the level."),
         ("lite-review.md", "a full read each time or a go-ahead at fresh too, never for less."),
         ("lite-review.md", "When the operator was not asked, add `, no go-ahead asked`."),

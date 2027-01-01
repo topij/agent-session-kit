@@ -9,14 +9,15 @@ in both lists is strict. A value that isn't a list of usable strings stops the l
 `review` and `wrap-up`.
 
 CHANGED (gate semantics): a fresh change is committed without asking, unless a pass had no
-isolated reviewer, a pass reported a high, the reviewers did not end up saying that the
-promise in `review.question` holds, a medium is not both fixed and read by a reviewer,
-something is staged that no reviewer read, or your own `### review` section asks for a
-go-ahead. `review.question` is now used for a fresh change too, and for one whose level
-was raised without a list. A reviewer that ends without a verdict now counts as none, at
-both levels. When either list has an entry, a change to the config or to the `### review`
-section of `AGENTS.md` is strict. You can raise the level of one change, or lower it by
-saying so in words about the review, such as "a basic review is enough".
+isolated reviewer, a pass reported a high, a pass did not say that the promise in
+`review.question` holds, a medium is not both fixed and read by a reviewer, something
+other than the fix of a low or a routed line is staged that no reviewer read, or your own
+`### review` section asks for a go-ahead. `review.question` is now used for a fresh change
+too, and for one whose level was raised without a list. A reviewer that ends without a
+verdict now counts as none, at both levels. When either list has an entry, a change to the
+config or to the `### review` section of `AGENTS.md`, or of the file it links to, is
+strict. You can raise the level of one change, or lower it by saying so in words about the
+review, such as "a basic review is enough".
 
 CHANGED (report shape): the review's report has a new `Level` line, and its `Risk tier` line
 can say `lowered to basic` and `operator go-ahead not needed`. The `Risk-review:` trailer

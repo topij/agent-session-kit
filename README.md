@@ -144,6 +144,19 @@ can change how the operation works or add a check that catches it. The
 [triage](docs/agentic-dev-kit/workflows/triage-friction-log.md) and
 [post-merge systemize](docs/agentic-dev-kit/workflows/post-merge-systemize.md) workflows define the decisions and evidence for each route.
 
+### Where specialist reviews fit
+
+The kit covers the daily loop: start, build, review, hand off. Some questions need a
+specialist now and then. Could this lose data? Could someone get in? Can people use
+this screen? I keep those reviewers as separate skills, outside the kit.
+
+1. Name the ones a project needs in its `AGENTS.md`, each with the question it answers.
+2. Save a report in the project it is about, and point to it from the plan. Keep
+   security reports out of public repositories.
+3. Fix what you choose, starting with a failing test where you can.
+4. When a reviewer was wrong or missed something, open an issue in the reviewer's own
+   repository.
+
 ## Adopting into an existing repo
 
 From the target repository, ask your agent to follow the kit's

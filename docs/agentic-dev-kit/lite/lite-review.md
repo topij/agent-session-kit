@@ -33,8 +33,8 @@ git ls-files --others --exclude-standard -- ':/'
 ```
 
 `base` is `HEAD`, or the empty tree when the branch has no commit yet. If the block prints
-`stop:`, or a command after it fails, `HEAD` names a ref or commit that cannot be read:
-stop and tell the operator, since what the commands print then is not the change.
+`stop:`, or a command after it fails, `HEAD` names a ref or commit that cannot be read, or Git
+is older than 2.28: stop and tell the operator, since what they print is not the change.
 
 When the lite `wrap-up` runs this review, the change is what it staged: read
 `git diff --cached --no-relative` instead, since its staging step has already classified every path.
@@ -130,7 +130,7 @@ its own, first stage this change's paths by name, as *Classify each untracked pa
 opening it* above says. Then run this once for each list, an empty one too:
 
 ```sh
-git diff --cached --no-relative --name-only -- ':(top)config/dev-model.yaml' ':(top,icase)<entry 1>' ':(top,icase)<entry 2>'
+git diff --cached --no-relative --ignore-submodules=none --name-only -- ':(top)config/dev-model.yaml' ':(top,icase)<entry 1>' ':(top,icase)<entry 2>'
 ```
 
 The first argument is always there: a change to the config is strict. Then write one
@@ -245,7 +245,7 @@ included, and record the verdict as `not independent`. Never call that a fresh-c
    is wrong.
 3. One **new** reviewer gets the same prompt, `<checks>` filled anew, with that command and
    the same id, not its own pass's, in place of its first one, so it reads only the fixes, with
-   the files they touch in full. After a wrong id the first command stays: it reads it all again.
+   the files they touch in full. After a wrong id its first command stays, for the whole change.
 4. Then stop: there is no third pass, also when a fix raised the level. A guard that was
    added only to answer a finding and draws one itself is dropped, not repaired, whatever
    the severity; the finding it answered is then open again, to settle without that guard.

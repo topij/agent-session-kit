@@ -142,10 +142,10 @@ current directory.
 
    `base` is `HEAD`, or the empty tree when the branch has no commit yet: `HEAD` does
    not resolve and the branch it names does not exist. If the block prints `stop:`, or a
-   command after it fails, `HEAD` names a ref or commit that cannot be read: stop and
-   tell the operator, since what the commands print then is not the change. Each block
-   that uses `base` assigns it itself, because a runtime may run every block in a fresh
-   shell.
+   command after it fails, `HEAD` names a ref or commit that cannot be read, or Git is
+   older than 2.28: stop and tell the operator, since what the commands print then is not
+   the change. Each block that uses `base` assigns it itself, because a runtime may run
+   every block in a fresh shell.
 
 1. **Run the repository's own wrap-up reads**, if its `AGENTS.md` names any for
    `wrap-up` (the deploys made this session, the pull requests merged in its service

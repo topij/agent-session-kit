@@ -2,7 +2,8 @@
 
 CHANGED (gate semantics): the check that decides the level of a change now lists a declared
 path outside the shell's directory also when Git's `diff.relative` is on. Before, such a
-change could get only the basic review. The lite `review` and `wrap-up` read the change the
+change could get only the basic review. The same goes for a submodule that
+`diff.ignoreSubmodules` hides. The lite `review` and `wrap-up` read the change the
 same way, with `git diff --no-relative`, which needs Git 2.28 or later. An older Git stops
 on the option.
 

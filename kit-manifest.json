@@ -60,7 +60,7 @@
     },
     "docs/agentic-dev-kit/lite/lite-review.md": {
       "role": "lite",
-      "sha256": "a60e83a16c625aeaa045340c59ddceb41779647e79c797e2334f6782555616f5"
+      "sha256": "1e32f21dc4f03190d05a9e761debc6cd3ea55633d73c53165b83a1371511ec36"
     },
     "docs/agentic-dev-kit/lite/lite-session-start.md": {
       "role": "lite",
@@ -68,7 +68,7 @@
     },
     "docs/agentic-dev-kit/lite/lite-wrap-up.md": {
       "role": "lite",
-      "sha256": "75a7e620c502a362ada93ecd8f67fd5129ebc87d8b3c6a7d1f54f0ebae1604d6"
+      "sha256": "6fed9aa5d29daa910df946ec8d918e8ca8f74a5c252177219a44e3ffecb7f45e"
     },
     "docs/agentic-dev-kit/live-validation-evidence.md": {
       "role": "repo-only",
@@ -887,7 +887,7 @@
     },
     "scripts/tests/test_lite_profile_docs.py": {
       "role": "repo-only",
-      "sha256": "0c5a8ad73783e377afcc8a2a587a0222303fe6d90b6dd952e6ddcbad2c084b9d"
+      "sha256": "20a78a2006c452de82aba15339b57debf0dd1fe9eac9f538afeb19ed53962cc2"
     },
     "scripts/tests/test_live_validation_bundle.py": {
       "role": "repo-only",

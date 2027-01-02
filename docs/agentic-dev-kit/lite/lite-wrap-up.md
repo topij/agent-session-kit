@@ -137,15 +137,15 @@ current directory.
      base=; echo "stop: HEAD does not resolve" >&2
    fi
    git status --short
-   git diff "$base"
+   git diff --no-relative "$base"
    ```
 
    `base` is `HEAD`, or the empty tree when the branch has no commit yet: `HEAD` does
    not resolve and the branch it names does not exist. If the block prints `stop:`, or a
-   command after it fails, `HEAD` names a ref or commit that cannot be read: stop and
-   tell the operator, since what the commands print then is not the change. Each block
-   that uses `base` assigns it itself, because a runtime may run every block in a fresh
-   shell.
+   command after it fails, `HEAD` names a ref or commit that cannot be read, or Git is
+   older than 2.28: stop and tell the operator, since what the commands print then is not
+   the change. Each block that uses `base` assigns it itself, because a runtime may run
+   every block in a fresh shell.
 
 1. **Run the repository's own wrap-up reads**, if its `AGENTS.md` names any for
    `wrap-up` (the deploys made this session, the pull requests merged in its service
@@ -262,8 +262,8 @@ current directory.
      else
        base=; echo "stop: HEAD does not resolve" >&2
      fi
-     git diff "$base" --check
-     git diff "$base"
+     git diff --no-relative "$base" --check
+     git diff --no-relative "$base"
      ```
 
      Stop on `stop:` or a failing command, as in the review step above. Read the whole
@@ -306,7 +306,7 @@ current directory.
      into a commit about something else, carried through review and merge. The
      check that works is mechanical: list them, then stage by name.
    <!-- lite:end stage-by-name -->
-   - Then `git diff --cached --check` over what is now staged, which the check above
+   - Then `git diff --cached --no-relative --check` over what is now staged, which the check above
      ran before the new files were added. Fix what it reports before going on.
 
    <!-- lite:begin completion-inference -->
@@ -316,7 +316,7 @@ current directory.
    <!-- lite:end completion-inference -->
 
 1. **Review the staged change before committing it.** Run the lite review,
-   [`lite-review.md`](lite-review.md), over what the step above staged (`git diff --cached`),
+   [`lite-review.md`](lite-review.md), over what the step above staged (`git diff --cached --no-relative`),
    the record edits included. Settle each finding as it says, routing as above, before going on.
    A fix, and the friction-log or down-route edit a routed finding writes, is staged by
    name, and the review re-reads it. Then follow the review's *Risk tier* section over
@@ -338,8 +338,8 @@ current directory.
    `<friction-log>`, and a staged change to some other path. Check the last two:
 
    ```sh
-   git diff --cached --quiet -- ':(top)<handoff>' ':(top)<friction-log>'; echo "record: $?"
-   git diff --cached --quiet -- ':/' ':(top,exclude)<handoff>' ':(top,exclude)<friction-log>'; echo "other: $?"
+   git diff --cached --no-relative --quiet -- ':(top)<handoff>' ':(top)<friction-log>'; echo "record: $?"
+   git diff --cached --no-relative --quiet -- ':/' ':(top,exclude)<handoff>' ':(top,exclude)<friction-log>'; echo "other: $?"
    ```
 
    Each prints `1` when that part of the index has a staged change and `0` when it has

@@ -28,16 +28,16 @@ elif ref=$(git symbolic-ref -q HEAD) && [ -z "$(git for-each-ref --count=1 "$ref
 else
   base=; echo "stop: HEAD does not resolve" >&2
 fi
-git diff "$base"
+git diff --no-relative "$base"
 git ls-files --others --exclude-standard -- ':/'
 ```
 
 `base` is `HEAD`, or the empty tree when the branch has no commit yet. If the block prints
-`stop:`, or a command after it fails, `HEAD` names a ref or commit that cannot be read:
-stop and tell the operator, since what the commands print then is not the change.
+`stop:`, or a command after it fails, `HEAD` names a ref or commit that cannot be read, or Git
+is older than 2.28: stop and tell the operator, since what they print is not the change.
 
 When the lite `wrap-up` runs this review, the change is what it staged: read
-`git diff --cached` instead, since its staging step has already classified every path.
+`git diff --cached --no-relative` instead, since its staging step has already classified every path.
 
 **Classify each untracked path before opening it.** A path that indicates protected
 content (private exports, customer or contact data, other personal data, generated
@@ -130,7 +130,7 @@ its own, first stage this change's paths by name, as *Classify each untracked pa
 opening it* above says. Then run this once for each list, an empty one too:
 
 ```sh
-git diff --cached --name-only -- ':(top)config/dev-model.yaml' ':(top,icase)<entry 1>' ':(top,icase)<entry 2>'
+git diff --cached --no-relative --ignore-submodules=none --name-only -- ':(top)config/dev-model.yaml' ':(top,icase)<entry 1>' ':(top,icase)<entry 2>'
 ```
 
 The first argument is always there: a change to the config is strict. Then write one
@@ -240,12 +240,12 @@ included, and record the verdict as `not independent`. Never call that a fresh-c
 
 1. Settle each finding as *Settle every finding* says, and stage the fixes by name.
 2. If that staged nothing, neither a fix nor a line that a route wrote, go to step 4. Else
-   run `git -C <repository root> diff --cached --no-renames <that id>` yourself, with the
-   last id, and stage any fix it leaves out. If it still leaves one out, or fails, the id is
-   wrong.
-3. One **new** reviewer gets the same prompt, `<checks>` filled anew, with that command in
-   place of its first one, so it reads only the fixes, with the files they touch in full.
-   After a wrong id the first command stays, and it reads the whole staged change again.
+   run `git -C <repository root> diff --cached --no-renames <that id>` yourself, with the id
+   of the pass just made, and stage any fix it leaves out. If it still does, or fails, the id
+   is wrong.
+3. One **new** reviewer gets the same prompt, `<checks>` filled anew, with that command and
+   the same id, not its own pass's, in place of its first one, so it reads only the fixes, with
+   the files they touch in full. After a wrong id its first command stays, for the whole change.
 4. Then stop: there is no third pass, also when a fix raised the level. A guard that was
    added only to answer a finding and draws one itself is dropped, not repaired, whatever
    the severity; the finding it answered is then open again, to settle without that guard.

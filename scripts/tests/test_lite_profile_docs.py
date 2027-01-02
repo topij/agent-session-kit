@@ -404,6 +404,77 @@ def test_risk_tier_check_lists_a_file_moved_across_a_declared_boundary(
     assert result.stdout.split() == [listed]
 
 
+def test_risk_tier_check_lists_a_path_outside_the_directory_with_diff_relative_on(tmp_path: Path) -> None:
+    """With the setting on, Git leaves out what is outside the shell's directory unless told not to."""
+    repo, env = _risk_fixture(tmp_path)
+    _git(repo, env, "config", "diff.relative", "true")
+    (repo / "deploy/x.conf").write_text("changed\n", encoding="utf-8")
+    _git(repo, env, "add", "deploy/x.conf")
+    block = _risk_tier_block("deploy/**", "docs/deploy.md")
+    result = _run("sh", block, repo / "docs", env)
+    assert (result.returncode, result.stdout.split()) == (0, ["deploy/x.conf"]), result.stderr
+    # The control: without the option the setting hides it.
+    assert _run("sh", block.replace(" --no-relative", ""), repo / "docs", env).stdout == ""
+
+
+def test_no_lite_diff_of_the_change_depends_on_diff_relative() -> None:
+    """A `git diff` run from a subdirectory reads the whole change; one with `-C` is at the root already."""
+    found = {
+        doc: re.findall(r"git diff\b[^`\n]*", (LITE / doc).read_text(encoding="utf-8"))
+        for doc in ("lite-review.md", "lite-wrap-up.md")
+    }
+    # Pinned, so a command dropped from a doc fails here instead of shrinking the test.
+    assert {doc: len(commands) for doc, commands in found.items()} == {"lite-review.md": 3, "lite-wrap-up.md": 7}
+    assert [c for commands in found.values() for c in commands if "--no-relative" not in c] == []
+
+
+def test_risk_tier_check_lists_a_submodule_a_git_setting_ignores(tmp_path: Path) -> None:
+    """`diff.ignoreSubmodules` is another setting that would take a declared path off the list."""
+    repo, env = _risk_fixture(tmp_path)
+    _git(repo, env, "config", "diff.ignoreSubmodules", "all")
+    for commit in ("1" * 40, "2" * 40):
+        _git(repo, env, "update-index", "--add", "--cacheinfo", f"160000,{commit},deploy/mod")
+        if commit[0] == "1":
+            _git(repo, env, "commit", "-qm", "submodule")
+    block = _risk_tier_block("deploy/**", "docs/deploy.md")
+    result = _run("sh", block, repo, env)
+    assert (result.returncode, result.stdout.split()) == (0, ["deploy/mod"]), result.stderr
+    # The control: without the option the setting hides it.
+    assert _run("sh", block.replace(" --ignore-submodules=none", ""), repo, env).stdout == ""
+
+
+@pytest.mark.parametrize(
+    ("name", "rule"),
+    [
+        (
+            "README.md",
+            "with operator approval for a strict path, the config or the `### review` section of `AGENTS.md` or the "
+            "file it links to, and otherwise when the review calls for it.",
+        ),
+        (
+            "docs/architecture.md",
+            "the config itself or the `### review` section of `AGENTS.md` or the file it links to. A strict path, the "
+            "config or that section needs the operator's go-ahead, unless they lower the level;",
+        ),
+        (
+            "docs/developer-guide.md",
+            "to the config itself or to the `### review` section of `AGENTS.md` or the file it links to, also gets a "
+            "fresh-context review. Unless they lower the level, the operator gives the go-ahead before the commit when "
+            "the change touches a strict path, the config or that section, and otherwise when the review calls for it.",
+        ),
+        (
+            "docs/getting-started.md",
+            "Unless they lower the level, the operator gives the go-ahead before the commit when the change touches a "
+            "strict path, the config or the `### review` section of `AGENTS.md` or the file it links to, and otherwise "
+            "when the review calls for it,",
+        ),
+    ],
+)
+def test_each_overview_says_when_the_operator_is_asked(name: str, rule: str) -> None:
+    """The four summaries name everything lite-review.md treats as strict."""
+    assert rule in _normalise((LITE.parents[2] / name).read_text(encoding="utf-8"))
+
+
 def test_risk_tier_check_prints_nothing_for_an_undeclared_change(tmp_path: Path) -> None:
     repo, env = _risk_fixture(tmp_path)
     (repo / "docs/other.md").write_text("changed\n", encoding="utf-8")
@@ -655,6 +726,8 @@ def test_the_operator_is_asked_in_each_listed_case_and_strict_is_always_one() ->
     [
         ("lite-review.md", "the file whose `### review` section changed, or `none` when only you or the operator raised the level."),
         ("lite-review.md", "Right before each pass, also one you make yourself, run `git -C <repository root> write-tree`"),
+        ("lite-review.md", "yourself, with the id of the pass just made, and stage any fix it leaves out."),
+        ("lite-review.md", "with that command and the same id, not its own pass's, in place of its first one,"),
         ("lite-review.md", "so it reads only the fixes, with the files they touch in full."),
         ("lite-review.md", "what they had you change since, and that check."),
         ("lite-wrap-up.md", "When the risk tier ran, commit once as well,"),
